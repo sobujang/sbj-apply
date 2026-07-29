@@ -91,6 +91,38 @@
             }
         }
 
+        /* ── LANGUAGE SWITCH ── */
+        .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            background: var(--surface);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: var(--font);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-btn:hover {
+            border-color: var(--text-muted);
+            color: var(--text);
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
         /* ── HEADER ── */
         .hdr {
             text-align: center;
@@ -983,6 +1015,14 @@
 <body>
     <div class="container">
 
+        <!-- LANGUAGE SWITCH -->
+        <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko')">한국어</button>
+            <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+            <button type="button" class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+            <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+        </div>
+
         <!-- HEADER -->
         <div class="hdr">
             <div class="logo">
@@ -991,15 +1031,15 @@
                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
                 </svg>
             </div>
-            <h1>소부장기술융합포럼 가입 신청</h1>
-            <p>신규 회원 가입을 환영합니다. 전문성 있는 네트워크를 통한 가치를 더해보세요.</p>
-            <p class="req-note">* 필수 항목 &nbsp;|&nbsp; 최대 첨부 용량 5MB</p>
+            <h1 data-i18n="hdr.title">소부장기술융합포럼 가입 신청</h1>
+            <p data-i18n="hdr.desc">신규 회원 가입을 환영합니다. 전문성 있는 네트워크를 통한 가치를 더해보세요.</p>
+            <p class="req-note" data-i18n-html="hdr.reqNote">* 필수 항목 &nbsp;|&nbsp; 최대 첨부 용량 5MB</p>
         </div>
 
         <!-- 미설정 안내 (SUBMIT_URL 이 기본값인 경우) -->
         <div class="not-cfg" id="not-cfg">
-            <h3>⚠ 신청 접수 준비 중입니다</h3>
-            <p>현재 가입 신청 기능이 활성화되지 않았습니다.<br>
+            <h3 data-i18n="notcfg.title">⚠ 신청 접수 준비 중입니다</h3>
+            <p data-i18n-html="notcfg.desc">현재 가입 신청 기능이 활성화되지 않았습니다.<br>
                 사무국에 문의해 주시기 바랍니다.</p>
         </div>
 
@@ -1008,49 +1048,49 @@
 
             <!-- 회원가입 절차 안내 -->
             <div class="card">
-                <div class="card-hdr">회원가입 절차 안내</div>
+                <div class="card-hdr" data-i18n="guide.cardTitle">회원가입 절차 안내</div>
                 <div class="card-body">
                     <ol class="guide-list">
                         <li>
                             <span class="guide-num">1</span>
                             <div>
                                 <a class="guide-link" href="https://sobujangforum.com/" target="_blank"
-                                    rel="noopener noreferrer">소부장기술융합포럼 홈페이지 가입</a>
-                                <div class="guide-note">소부장기술융합포럼 홈페이지 가입은 포럼에 정식으로 가입한 것이 아닙니다.</div>
+                                    rel="noopener noreferrer" data-i18n="guide.step1">소부장기술융합포럼 홈페이지 가입</a>
+                                <div class="guide-note" data-i18n="guide.step1Note">소부장기술융합포럼 홈페이지 가입은 포럼에 정식으로 가입한 것이 아닙니다.</div>
                             </div>
                         </li>
                         <li>
                             <span class="guide-num">2</span>
                             <div>
-                                사무국에서 가입한 이메일로 회원가입 안내 메일 발송
-                                <div class="guide-note">사무국 이메일: sobujang@starc.co.kr</div>
+                                <span data-i18n="guide.step2">사무국에서 가입한 이메일로 회원가입 안내 메일 발송</span>
+                                <div class="guide-note"><span data-i18n="guide.step2NoteLabel">사무국 이메일:</span> sobujang@starc.co.kr</div>
                             </div>
                         </li>
                         <li>
                             <span class="guide-num">3</span>
                             <div>
-                                소부장기술융합포럼 회원 가입신청서 작성
-                                <div class="guide-note">신청서 작성 URL: apply.sobujangforum.com</div>
+                                <span data-i18n="guide.step3">소부장기술융합포럼 회원 가입신청서 작성</span>
+                                <div class="guide-note"><span data-i18n="guide.step3NoteLabel">신청서 작성 URL:</span> apply.sobujangforum.com</div>
                             </div>
                         </li>
                         <li>
                             <span class="guide-num">4</span>
-                            <div>운영위원회 승인</div>
+                            <div data-i18n="guide.step4">운영위원회 승인</div>
                         </li>
                         <li>
                             <span class="guide-num">5</span>
                             <div>
-                                연회비 납부 완료 후 신규 회원 자격 부여
-                                <div class="guide-note">운영위원회 승인 후 연회비 납부 요청 메일이 발송됩니다.</div>
+                                <span data-i18n="guide.step5">연회비 납부 완료 후 신규 회원 자격 부여</span>
+                                <div class="guide-note" data-i18n="guide.step5Note">운영위원회 승인 후 연회비 납부 요청 메일이 발송됩니다.</div>
                             </div>
                         </li>
                         <li>
                             <span class="guide-num">6</span>
-                            <div>카카오톡 소부장기술융합포럼 단체방 초대, 사무국 신규회원 소개, 가입 회원 인사</div>
+                            <div data-i18n="guide.step6">카카오톡 소부장기술융합포럼 단체방 초대, 사무국 신규회원 소개, 가입 회원 인사</div>
                         </li>
                         <li>
                             <span class="guide-num">7</span>
-                            <div>이후 매년 연회비 납부 시 회원자격 유지</div>
+                            <div data-i18n="guide.step7">이후 매년 연회비 납부 시 회원자격 유지</div>
                         </li>
                     </ol>
                 </div>
@@ -1058,18 +1098,18 @@
 
             <!-- 연회비 안내 -->
             <div class="card">
-                <div class="card-hdr">연회비 안내</div>
+                <div class="card-hdr" data-i18n="fee.cardTitle">연회비 안내</div>
                 <div class="card-body">
                     <div class="fee-grid">
                         <div class="fee-item">
-                            <div class="fee-label">기업 회원</div>
-                            <div class="fee-amount">연 70만원</div>
-                            <div class="fee-desc">2명까지 무료 등록, 1명 추가 시 연 10만원 부과</div>
+                            <div class="fee-label" data-i18n="fee.corpLabel">기업 회원</div>
+                            <div class="fee-amount" data-i18n="fee.corpAmount">연 70만원</div>
+                            <div class="fee-desc" data-i18n="fee.corpDesc">2명까지 무료 등록, 1명 추가 시 연 10만원 부과</div>
                         </div>
                         <div class="fee-item">
-                            <div class="fee-label">개인 회원</div>
-                            <div class="fee-amount">연 10만원</div>
-                            <div class="fee-desc">대기업 직원, 대학교수, 공공기관 종사자 등 개인이 단체를 대표할 수 없는 경우</div>
+                            <div class="fee-label" data-i18n="fee.indLabel">개인 회원</div>
+                            <div class="fee-amount" data-i18n="fee.indAmount">연 10만원</div>
+                            <div class="fee-desc" data-i18n="fee.indDesc">대기업 직원, 대학교수, 공공기관 종사자 등 개인이 단체를 대표할 수 없는 경우</div>
                         </div>
                     </div>
                 </div>
@@ -1077,7 +1117,7 @@
 
             <!-- 1. 회원 구분 -->
             <div class="card">
-                <div class="card-hdr">01. 회원 구분 선택</div>
+                <div class="card-hdr" data-i18n="type.cardTitle">01. 회원 구분 선택</div>
                 <div class="card-body">
                     <div class="type-grid">
                         <div class="type-btn active" id="btn-corp" onclick="switchType('기업')">
@@ -1088,8 +1128,8 @@
                                     <path d="M5 7h6M5 10h4" />
                                 </svg>
                             </div>
-                            <div class="t-title">기업 회원</div>
-                            <div class="t-sub">기업·기관 단위 가입</div>
+                            <div class="t-title" data-i18n="type.corpTitle">기업 회원</div>
+                            <div class="t-sub" data-i18n="type.corpSub">기업·기관 단위 가입</div>
                         </div>
                         <div class="type-btn" id="btn-ind" onclick="switchType('개인')">
                             <div class="t-icon">
@@ -1099,8 +1139,8 @@
                                     <path d="M2.5 13c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5" />
                                 </svg>
                             </div>
-                            <div class="t-title">개인 회원</div>
-                            <div class="t-sub">개인 자격 가입</div>
+                            <div class="t-title" data-i18n="type.indTitle">개인 회원</div>
+                            <div class="t-sub" data-i18n="type.indSub">개인 자격 가입</div>
                         </div>
                     </div>
                 </div>
@@ -1111,73 +1151,73 @@
 
                 <!-- 기업 기본 정보 -->
                 <div class="card">
-                    <div class="card-hdr">02. 기업 기본 정보</div>
+                    <div class="card-hdr" data-i18n="corp.cardTitle">02. 기업 기본 정보</div>
                     <div class="card-body">
                         <div class="grid2">
                             <div class="fg full">
-                                <label>회사명 <span class="r">*</span></label>
-                                <input class="fi" id="c-company" placeholder="(주)회사명">
+                                <label><span data-i18n="corp.company">회사명</span> <span class="r">*</span></label>
+                                <input class="fi" id="c-company" placeholder="(주)회사명" data-i18n-placeholder="corp.companyPh">
                             </div>
                             <div class="fg">
-                                <label>사업자등록번호 <span class="r">*</span></label>
+                                <label><span data-i18n="corp.bizno">사업자등록번호</span> <span class="r">*</span></label>
                                 <input class="fi" id="c-bizno" placeholder="000-00-00000" maxlength="12"
                                     oninput="fmtBizNo(this)">
                             </div>
                             <div class="fg">
-                                <label>분류</label>
+                                <label data-i18n="corp.category">분류</label>
                                 <select class="fi" id="c-category">
                                     <option value="IT">IT</option>
-                                    <option value="소재">소재</option>
-                                    <option value="부품">부품</option>
-                                    <option value="장비">장비</option>
-                                    <option value="대학">대학</option>
-                                    <option value="연구소">연구소</option>
-                                    <option value="투자">투자</option>
-                                    <option value="기타">기타</option>
+                                    <option value="소재" data-i18n="cat.material">소재</option>
+                                    <option value="부품" data-i18n="cat.part">부품</option>
+                                    <option value="장비" data-i18n="cat.equipment">장비</option>
+                                    <option value="대학" data-i18n="cat.university">대학</option>
+                                    <option value="연구소" data-i18n="cat.institute">연구소</option>
+                                    <option value="투자" data-i18n="cat.investment">투자</option>
+                                    <option value="기타" data-i18n="cat.other">기타</option>
                                 </select>
                             </div>
                             <div class="fg">
-                                <label>지역</label>
+                                <label data-i18n="corp.region">지역</label>
                                 <select class="fi" id="c-region">
-                                    <option value="">선택</option>
-                                    <option>서울</option>
-                                    <option>경기</option>
-                                    <option>인천</option>
-                                    <option>부산</option>
-                                    <option>대구</option>
-                                    <option>광주</option>
-                                    <option>대전</option>
-                                    <option>울산</option>
-                                    <option>기타</option>
+                                    <option value="" data-i18n="common.select">선택</option>
+                                    <option value="서울" data-i18n="region.seoul">서울</option>
+                                    <option value="경기" data-i18n="region.gyeonggi">경기</option>
+                                    <option value="인천" data-i18n="region.incheon">인천</option>
+                                    <option value="부산" data-i18n="region.busan">부산</option>
+                                    <option value="대구" data-i18n="region.daegu">대구</option>
+                                    <option value="광주" data-i18n="region.gwangju">광주</option>
+                                    <option value="대전" data-i18n="region.daejeon">대전</option>
+                                    <option value="울산" data-i18n="region.ulsan">울산</option>
+                                    <option value="기타" data-i18n="region.other">기타</option>
                                 </select>
                             </div>
                             <div class="fg">
-                                <label>홈페이지 <span class="r">*</span></label>
+                                <label><span data-i18n="corp.website">홈페이지</span> <span class="r">*</span></label>
                                 <input class="fi" id="c-web" placeholder="https://">
                             </div>
                             <div class="fg full">
-                                <label>전문분야 <span class="r">*</span></label>
-                                <input class="fi" id="c-expertise" placeholder="예: 반도체, 배터리">
+                                <label><span data-i18n="corp.expertise">전문분야</span> <span class="r">*</span></label>
+                                <input class="fi" id="c-expertise" placeholder="예: 반도체, 배터리" data-i18n-placeholder="corp.expertisePh">
                             </div>
                             <div class="fg full">
-                                <label>주소</label>
-                                <input class="fi" id="c-address" placeholder="사업장 주소">
+                                <label data-i18n="corp.address">주소</label>
+                                <input class="fi" id="c-address" placeholder="사업장 주소" data-i18n-placeholder="corp.addressPh">
                             </div>
 
                         </div>
 
                         <!-- 기업 서류 파일 -->
-                        <div class="sec-title"><span class="sn">📎</span> 기업 서류 첨부</div>
+                        <div class="sec-title"><span class="sn">📎</span> <span data-i18n="corp.docsTitle">기업 서류 첨부</span></div>
                         <div class="fgrid">
                             <div class="fg">
-                                <label>회사 로고 (PNG) <span class="r">*</span></label>
+                                <label><span data-i18n="corp.logo">회사 로고 (PNG)</span> <span class="r">*</span></label>
                                 <div class="fua" id="drop-logo" ondragover="dov(event,this)" ondragleave="dlv(this)"
                                     ondrop="dop(event,'logo')">
                                     <input type="file" id="file-logo" accept="image/png,image/jpeg,image/webp"
                                         onchange="hf(event,'logo')">
                                     <div class="fi-ico">🖼</div>
-                                    <div class="fi-lbl">로고 이미지</div>
-                                    <div class="fi-sub">PNG / JPG · 드래그 또는 클릭</div>
+                                    <div class="fi-lbl" data-i18n="corp.logoLbl">로고 이미지</div>
+                                    <div class="fi-sub" data-i18n="corp.logoSub">PNG / JPG · 드래그 또는 클릭</div>
                                 </div>
                                 <div class="fprev" id="prev-logo">
                                     <img id="prev-logo-img" src="" alt="">
@@ -1187,14 +1227,14 @@
                                 </div>
                             </div>
                             <div class="fg">
-                                <label>사업자등록증 <span class="r">*</span></label>
+                                <label><span data-i18n="corp.bizreg">사업자등록증</span> <span class="r">*</span></label>
                                 <div class="fua" id="drop-bizreg" ondragover="dov(event,this)" ondragleave="dlv(this)"
                                     ondrop="dop(event,'bizreg')">
                                     <input type="file" id="file-bizreg" accept="image/*,application/pdf"
                                         onchange="hf(event,'bizreg')">
                                     <div class="fi-ico">📄</div>
-                                    <div class="fi-lbl">사업자등록증</div>
-                                    <div class="fi-sub">PDF / 이미지 · 드래그 또는 클릭</div>
+                                    <div class="fi-lbl" data-i18n="corp.bizreg">사업자등록증</div>
+                                    <div class="fi-sub" data-i18n="corp.bizregSub">PDF / 이미지 · 드래그 또는 클릭</div>
                                 </div>
                                 <div class="fprev" id="prev-bizreg">
                                     <img id="prev-bizreg-img" src="" alt="" style="display:none">
@@ -1204,15 +1244,15 @@
                                 </div>
                             </div>
                             <div class="fg full">
-                                <label>회사소개서 / 브로슈어 <span class="r">*</span></label>
+                                <label><span data-i18n="corp.brochure">회사소개서 / 브로슈어</span> <span class="r">*</span></label>
                                 <div class="fua" id="drop-brochure" ondragover="dov(event,this)" ondragleave="dlv(this)"
                                     ondrop="dop(event,'brochure')">
                                     <input type="file" id="file-brochure"
                                         accept="application/pdf,image/*,.pptx,.ppt,.docx"
                                         onchange="hf(event,'brochure')">
                                     <div class="fi-ico">📑</div>
-                                    <div class="fi-lbl">회사소개서</div>
-                                    <div class="fi-sub">PDF / PPT / 이미지 · 드래그 또는 클릭</div>
+                                    <div class="fi-lbl" data-i18n="corp.brochureLbl">회사소개서</div>
+                                    <div class="fi-sub" data-i18n="corp.brochureSub">PDF / PPT / 이미지 · 드래그 또는 클릭</div>
                                 </div>
                                 <div class="fprev" id="prev-brochure">
                                     <img id="prev-brochure-img" src="" alt="" style="display:none">
@@ -1228,8 +1268,8 @@
                 <!-- 소속 인원 -->
                 <div class="card">
                     <div class="card-hdr">
-                        03. 소속 인원 정보
-                        <span class="sub">기본 2인 무료 · 추가 인원 인당 10만원/년</span>
+                        <span data-i18n="persons.cardTitle">03. 소속 인원 정보</span>
+                        <span class="sub" data-i18n="persons.cardSub">기본 2인 무료 · 추가 인원 인당 10만원/년</span>
                     </div>
                     <div class="card-body">
                         <div id="persons-wrap"></div>
@@ -1238,11 +1278,11 @@
                                 stroke-width="2.5">
                                 <path d="M8 3v10M3 8h10" />
                             </svg>
-                            인원 추가
+                            <span data-i18n="persons.addBtn">인원 추가</span>
                         </button>
                         <div class="fee-summary">
                             <div>
-                                <div class="label">예상 기업 연회비</div>
+                                <div class="label" data-i18n="persons.feeLabel">예상 기업 연회비</div>
                                 <div class="detail" id="corp-fee-detail">등록 인원 1명, 추가 인원 없음</div>
                             </div>
                             <div class="amount" id="corp-fee-amount">700,000원</div>
@@ -1256,74 +1296,74 @@
             <div id="sec-ind" class="section">
 
                 <div class="card">
-                    <div class="card-hdr">02. 개인 기본 정보</div>
+                    <div class="card-hdr" data-i18n="ind.cardTitle">02. 개인 기본 정보</div>
                     <div class="card-body">
                         <div class="grid2">
                             <div class="fg">
-                                <label>성함 <span class="r">*</span></label>
-                                <input class="fi" id="i-name" placeholder="홍길동">
+                                <label><span data-i18n="ind.name">성함</span> <span class="r">*</span></label>
+                                <input class="fi" id="i-name" placeholder="홍길동" data-i18n-placeholder="ind.namePh">
                             </div>
                             <div class="fg">
-                                <label>직책 / 직위</label>
-                                <input class="fi" id="i-position" placeholder="예: 교수, 연구위원, 이사">
+                                <label data-i18n="ind.position">직책 / 직위</label>
+                                <input class="fi" id="i-position" placeholder="예: 교수, 연구위원, 이사" data-i18n-placeholder="ind.positionPh">
                             </div>
                             <div class="fg">
-                                <label>모바일 <span class="r">*</span></label>
+                                <label><span data-i18n="ind.mobile">모바일</span> <span class="r">*</span></label>
                                 <input class="fi" id="i-mobile" placeholder="010-0000-0000" oninput="fmtMobile(this)">
                             </div>
                             <div class="fg">
-                                <label>이메일 <span class="r">*</span></label>
+                                <label><span data-i18n="ind.email">이메일</span> <span class="r">*</span></label>
                                 <input class="fi" id="i-email" type="email" placeholder="email@example.com">
                             </div>
                             <div class="fg full">
-                                <label>전문분야</label>
-                                <input class="fi" id="i-expertise" placeholder="예: 에너지, 반도체">
+                                <label data-i18n="ind.expertise">전문분야</label>
+                                <input class="fi" id="i-expertise" placeholder="예: 에너지, 반도체" data-i18n-placeholder="ind.expertisePh">
                             </div>
 
                         </div>
 
                         <!-- 소속기관 -->
-                        <div class="sec-title"><span class="sn">🏛</span> 소속기관 정보 <span
-                                style="font-size:10px;text-transform:none;color:var(--text3);margin-left:4px">(선택)</span>
+                        <div class="sec-title"><span class="sn">🏛</span> <span data-i18n="ind.orgTitle">소속기관 정보</span> <span
+                                style="font-size:10px;text-transform:none;color:var(--text3);margin-left:4px" data-i18n="common.optional">(선택)</span>
                         </div>
                         <div class="grid2">
                             <div class="fg full">
-                                <label>소속기관명</label>
-                                <input class="fi" id="i-org" placeholder="예: 한국대학교, (주)ABC연구소">
+                                <label data-i18n="ind.orgName">소속기관명</label>
+                                <input class="fi" id="i-org" placeholder="예: 한국대학교, (주)ABC연구소" data-i18n-placeholder="ind.orgNamePh">
                             </div>
                             <div class="fg">
-                                <label>기관 유형</label>
+                                <label data-i18n="ind.orgType">기관 유형</label>
                                 <select class="fi" id="i-org-type">
-                                    <option value="">선택</option>
-                                    <option value="대학">대학 / 대학원</option>
-                                    <option value="연구소">연구소 / 연구원</option>
-                                    <option value="기업">기업</option>
-                                    <option value="공공기관">공공기관 / 정부</option>
-                                    <option value="협회단체">협회 / 단체</option>
-                                    <option value="기타">기타</option>
+                                    <option value="" data-i18n="common.select">선택</option>
+                                    <option value="대학" data-i18n="orgtype.university">대학 / 대학원</option>
+                                    <option value="연구소" data-i18n="orgtype.institute">연구소 / 연구원</option>
+                                    <option value="기업" data-i18n="orgtype.company">기업</option>
+                                    <option value="공공기관" data-i18n="orgtype.public">공공기관 / 정부</option>
+                                    <option value="협회단체" data-i18n="orgtype.association">협회 / 단체</option>
+                                    <option value="기타" data-i18n="cat.other">기타</option>
                                 </select>
                             </div>
                             <div class="fg">
-                                <label>부서 / 소속</label>
-                                <input class="fi" id="i-dept" placeholder="예: 경영학과, R&D센터">
+                                <label data-i18n="ind.dept">부서 / 소속</label>
+                                <input class="fi" id="i-dept" placeholder="예: 경영학과, R&D센터" data-i18n-placeholder="ind.deptPh">
                             </div>
                             <div class="fg full">
-                                <label>주소</label>
-                                <input class="fi" id="i-address" placeholder="소속기관 또는 개인 주소">
+                                <label data-i18n="ind.address">주소</label>
+                                <input class="fi" id="i-address" placeholder="소속기관 또는 개인 주소" data-i18n-placeholder="ind.addressPh">
                             </div>
                         </div>
 
                         <!-- 개인 파일 첨부 -->
-                        <div class="sec-title"><span class="sn">📎</span> 파일 첨부</div>
+                        <div class="sec-title"><span class="sn">📎</span> <span data-i18n="ind.filesTitle">파일 첨부</span></div>
                         <div class="fgrid">
                             <div class="fg">
-                                <label>명함 이미지</label>
+                                <label data-i18n="ind.icard">명함 이미지</label>
                                 <div class="fua" id="drop-icard" ondragover="dov(event,this)" ondragleave="dlv(this)"
                                     ondrop="dop(event,'icard')">
                                     <input type="file" id="file-icard" accept="image/*" onchange="hf(event,'icard')">
                                     <div class="fi-ico">🪪</div>
-                                    <div class="fi-lbl">명함 이미지</div>
-                                    <div class="fi-sub">PNG / JPG · 앞면 또는 뒷면</div>
+                                    <div class="fi-lbl" data-i18n="ind.icard">명함 이미지</div>
+                                    <div class="fi-sub" data-i18n="ind.icardSub">PNG / JPG · 앞면 또는 뒷면</div>
                                 </div>
                                 <div class="fprev" id="prev-icard">
                                     <img id="prev-icard-img" src="" alt="">
@@ -1333,14 +1373,14 @@
                                 </div>
                             </div>
                             <div class="fg">
-                                <label>이력서 / CV <span class="r">*</span></label>
+                                <label><span data-i18n="ind.resume">이력서 / CV</span> <span class="r">*</span></label>
                                 <div class="fua" id="drop-resume" ondragover="dov(event,this)" ondragleave="dlv(this)"
                                     ondrop="dop(event,'resume')">
                                     <input type="file" id="file-resume" accept="application/pdf,.doc,.docx,image/*"
                                         onchange="hf(event,'resume')">
                                     <div class="fi-ico">📋</div>
-                                    <div class="fi-lbl">이력서 첨부</div>
-                                    <div class="fi-sub">PDF / Word / 이미지</div>
+                                    <div class="fi-lbl" data-i18n="ind.resumeLbl">이력서 첨부</div>
+                                    <div class="fi-sub" data-i18n="ind.resumeSub">PDF / Word / 이미지</div>
                                 </div>
                                 <div class="fprev" id="prev-resume">
                                     <img id="prev-resume-img" src="" alt="" style="display:none">
@@ -1356,40 +1396,40 @@
             </div><!-- /sec-ind -->
 
             <div class="card">
-                <div class="card-hdr">가입 경로</div>
+                <div class="card-hdr" data-i18n="referral.cardTitle">가입 경로</div>
                 <div class="card-body">
                     <div class="fg" style="margin-bottom:0;">
-                        <label>소부장기술융합포럼을 어떻게 알게 되셨나요? <span class="r">*</span></label>
+                        <label><span data-i18n="referral.question">소부장기술융합포럼을 어떻게 알게 되셨나요?</span> <span class="r">*</span></label>
                         <div class="referral-grid">
                             <label class="referral-option">
                                 <input type="radio" name="referral-source" value="홈페이지"
                                     onchange="updateReferralFields()">
-                                <span>홈페이지</span>
+                                <span data-i18n="referral.homepage">홈페이지</span>
                             </label>
                             <label class="referral-option">
                                 <input type="radio" name="referral-source" value="지인 소개"
                                     onchange="updateReferralFields()">
-                                <span>지인 소개</span>
+                                <span data-i18n="referral.friend">지인 소개</span>
                             </label>
                             <label class="referral-option">
                                 <input type="radio" name="referral-source" value="전시회 참관"
                                     onchange="updateReferralFields()">
-                                <span>전시회 참관</span>
+                                <span data-i18n="referral.exhibition">전시회 참관</span>
                             </label>
                             <label class="referral-option">
                                 <input type="radio" name="referral-source" value="기타"
                                     onchange="updateReferralFields()">
-                                <span>기타</span>
+                                <span data-i18n="cat.other">기타</span>
                             </label>
                         </div>
                     </div>
                     <div class="fg conditional-field" id="referral-name-wrap">
-                        <label>지인 성함 <span class="r">*</span></label>
-                        <input class="fi" id="referral-name" placeholder="소개해주신 분의 성함을 입력해주세요">
+                        <label><span data-i18n="referral.friendName">지인 성함</span> <span class="r">*</span></label>
+                        <input class="fi" id="referral-name" placeholder="소개해주신 분의 성함을 입력해주세요" data-i18n-placeholder="referral.friendNamePh">
                     </div>
                     <div class="fg conditional-field" id="referral-other-wrap">
-                        <label>기타 경로 <span class="r">*</span></label>
-                        <input class="fi" id="referral-other" placeholder="알게 된 경로를 입력해주세요">
+                        <label><span data-i18n="referral.otherLabel">기타 경로</span> <span class="r">*</span></label>
+                        <input class="fi" id="referral-other" placeholder="알게 된 경로를 입력해주세요" data-i18n-placeholder="referral.otherPh">
                     </div>
                 </div>
             </div>
@@ -1398,8 +1438,8 @@
                 <label class="consent-label" for="privacy-consent">
                     <input type="checkbox" id="privacy-consent">
                     <span>
-                        <span class="consent-title">개인정보 수집 및 이용에 동의합니다. <span class="r">*</span></span>
-                        <span class="consent-desc">
+                        <span class="consent-title"><span data-i18n="consent.title">개인정보 수집 및 이용에 동의합니다.</span> <span class="r">*</span></span>
+                        <span class="consent-desc" data-i18n="consent.desc">
                             회원 가입 신청 검토, 승인 안내, 연회비 납부 안내, 단체방 초대 등 포럼 운영 목적에 필요한
                             성명, 연락처, 이메일, 소속, 첨부서류 정보를 사무국이 확인할 수 있습니다.
                         </span>
@@ -1410,13 +1450,13 @@
             <!-- 제출 -->
             <button class="sub-btn" id="sub-btn" onclick="doSubmit()">
                 <span class="spinner" id="spinner"></span>
-                가입 신청 완료하기
+                <span data-i18n="submit.btn">가입 신청 완료하기</span>
             </button>
             <div class="prog-wrap" id="prog-wrap">
                 <div class="prog-bar" id="prog-bar"></div>
             </div>
             <div class="prog-txt" id="prog-txt"></div>
-            <p class="notice">
+            <p class="notice" data-i18n-html="submit.notice">
                 제출하신 내용은 사무국 검토 후 개별 안내 드립니다.<br>
                 연회비: 기업회원 70만원(2인 포함) · 개인회원 10만원
             </p>
@@ -1431,12 +1471,12 @@
                     <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
             </div>
-            <h2>신청이 잘 전달되었습니다</h2>
-            <p>
+            <h2 data-i18n="success.title">신청이 잘 전달되었습니다</h2>
+            <p data-i18n-html="success.desc">
                 소부장기술융합포럼 가입 신청을 완료해 주셔서 감사합니다.<br>
                 사무국 검토 후 운영위원회 승인 및 연회비 납부 절차를 이메일로 안내드립니다.
             </p>
-            <button class="btn-back" onclick="location.reload()">새로운 신청서 작성</button>
+            <button class="btn-back" onclick="location.reload()" data-i18n="success.backBtn">새로운 신청서 작성</button>
         </div>
 
     </div><!-- /container -->
@@ -1449,6 +1489,582 @@
         // =========================================================
         const SUBMIT_URL = 'https://sbj-members.vercel.app/api/applications';
         const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+        // ── 다국어(i18n) ─────────────────────────────────────────
+        const translations = {
+            ko: {
+                'meta.title': '소부장기술융합포럼 — 신규 회원 가입 신청',
+                'hdr.title': '소부장기술융합포럼 가입 신청',
+                'hdr.desc': '신규 회원 가입을 환영합니다. 전문성 있는 네트워크를 통한 가치를 더해보세요.',
+                'hdr.reqNote': '* 필수 항목 &nbsp;|&nbsp; 최대 첨부 용량 5MB',
+                'notcfg.title': '⚠ 신청 접수 준비 중입니다',
+                'notcfg.desc': '현재 가입 신청 기능이 활성화되지 않았습니다.<br>사무국에 문의해 주시기 바랍니다.',
+                'guide.cardTitle': '회원가입 절차 안내',
+                'guide.step1': '소부장기술융합포럼 홈페이지 가입',
+                'guide.step1Note': '소부장기술융합포럼 홈페이지 가입은 포럼에 정식으로 가입한 것이 아닙니다.',
+                'guide.step2': '사무국에서 가입한 이메일로 회원가입 안내 메일 발송',
+                'guide.step2NoteLabel': '사무국 이메일:',
+                'guide.step3': '소부장기술융합포럼 회원 가입신청서 작성',
+                'guide.step3NoteLabel': '신청서 작성 URL:',
+                'guide.step4': '운영위원회 승인',
+                'guide.step5': '연회비 납부 완료 후 신규 회원 자격 부여',
+                'guide.step5Note': '운영위원회 승인 후 연회비 납부 요청 메일이 발송됩니다.',
+                'guide.step6': '카카오톡 소부장기술융합포럼 단체방 초대, 사무국 신규회원 소개, 가입 회원 인사',
+                'guide.step7': '이후 매년 연회비 납부 시 회원자격 유지',
+                'fee.cardTitle': '연회비 안내',
+                'fee.corpLabel': '기업 회원',
+                'fee.corpAmount': '연 70만원',
+                'fee.corpDesc': '2명까지 무료 등록, 1명 추가 시 연 10만원 부과',
+                'fee.indLabel': '개인 회원',
+                'fee.indAmount': '연 10만원',
+                'fee.indDesc': '대기업 직원, 대학교수, 공공기관 종사자 등 개인이 단체를 대표할 수 없는 경우',
+                'type.cardTitle': '01. 회원 구분 선택',
+                'type.corpTitle': '기업 회원',
+                'type.corpSub': '기업·기관 단위 가입',
+                'type.indTitle': '개인 회원',
+                'type.indSub': '개인 자격 가입',
+                'corp.cardTitle': '02. 기업 기본 정보',
+                'corp.company': '회사명',
+                'corp.companyPh': '(주)회사명',
+                'corp.bizno': '사업자등록번호',
+                'corp.category': '분류',
+                'corp.region': '지역',
+                'corp.website': '홈페이지',
+                'corp.expertise': '전문분야',
+                'corp.expertisePh': '예: 반도체, 배터리',
+                'corp.address': '주소',
+                'corp.addressPh': '사업장 주소',
+                'cat.material': '소재', 'cat.part': '부품', 'cat.equipment': '장비',
+                'cat.university': '대학', 'cat.institute': '연구소', 'cat.investment': '투자', 'cat.other': '기타',
+                'common.select': '선택',
+                'common.optional': '(선택)',
+                'region.seoul': '서울', 'region.gyeonggi': '경기', 'region.incheon': '인천', 'region.busan': '부산',
+                'region.daegu': '대구', 'region.gwangju': '광주', 'region.daejeon': '대전', 'region.ulsan': '울산', 'region.other': '기타',
+                'corp.docsTitle': '기업 서류 첨부',
+                'corp.logo': '회사 로고 (PNG)',
+                'corp.logoLbl': '로고 이미지',
+                'corp.logoSub': 'PNG / JPG · 드래그 또는 클릭',
+                'corp.bizreg': '사업자등록증',
+                'corp.bizregSub': 'PDF / 이미지 · 드래그 또는 클릭',
+                'corp.brochure': '회사소개서 / 브로슈어',
+                'corp.brochureLbl': '회사소개서',
+                'corp.brochureSub': 'PDF / PPT / 이미지 · 드래그 또는 클릭',
+                'persons.cardTitle': '03. 소속 인원 정보',
+                'persons.cardSub': '기본 2인 무료 · 추가 인원 인당 10만원/년',
+                'persons.addBtn': '인원 추가',
+                'persons.feeLabel': '예상 기업 연회비',
+                'ind.cardTitle': '02. 개인 기본 정보',
+                'ind.name': '성함', 'ind.namePh': '홍길동',
+                'ind.position': '직책 / 직위', 'ind.positionPh': '예: 교수, 연구위원, 이사',
+                'ind.mobile': '모바일', 'ind.email': '이메일',
+                'ind.expertise': '전문분야', 'ind.expertisePh': '예: 에너지, 반도체',
+                'ind.orgTitle': '소속기관 정보',
+                'ind.orgName': '소속기관명', 'ind.orgNamePh': '예: 한국대학교, (주)ABC연구소',
+                'ind.orgType': '기관 유형',
+                'orgtype.university': '대학 / 대학원', 'orgtype.institute': '연구소 / 연구원',
+                'orgtype.company': '기업', 'orgtype.public': '공공기관 / 정부', 'orgtype.association': '협회 / 단체',
+                'ind.dept': '부서 / 소속', 'ind.deptPh': '예: 경영학과, R&D센터',
+                'ind.address': '주소', 'ind.addressPh': '소속기관 또는 개인 주소',
+                'ind.filesTitle': '파일 첨부',
+                'ind.icard': '명함 이미지', 'ind.icardSub': 'PNG / JPG · 앞면 또는 뒷면',
+                'ind.resume': '이력서 / CV', 'ind.resumeLbl': '이력서 첨부', 'ind.resumeSub': 'PDF / Word / 이미지',
+                'referral.cardTitle': '가입 경로',
+                'referral.question': '소부장기술융합포럼을 어떻게 알게 되셨나요?',
+                'referral.homepage': '홈페이지', 'referral.friend': '지인 소개', 'referral.exhibition': '전시회 참관',
+                'referral.friendName': '지인 성함', 'referral.friendNamePh': '소개해주신 분의 성함을 입력해주세요',
+                'referral.otherLabel': '기타 경로', 'referral.otherPh': '알게 된 경로를 입력해주세요',
+                'consent.title': '개인정보 수집 및 이용에 동의합니다.',
+                'consent.desc': '회원 가입 신청 검토, 승인 안내, 연회비 납부 안내, 단체방 초대 등 포럼 운영 목적에 필요한 성명, 연락처, 이메일, 소속, 첨부서류 정보를 사무국이 확인할 수 있습니다.',
+                'submit.btn': '가입 신청 완료하기',
+                'submit.notice': '제출하신 내용은 사무국 검토 후 개별 안내 드립니다.<br>연회비: 기업회원 70만원(2인 포함) · 개인회원 10만원',
+                'success.title': '신청이 잘 전달되었습니다',
+                'success.desc': '소부장기술융합포럼 가입 신청을 완료해 주셔서 감사합니다.<br>사무국 검토 후 운영위원회 승인 및 연회비 납부 절차를 이메일로 안내드립니다.',
+                'success.backBtn': '새로운 신청서 작성',
+                'persons.repLabel': '대표자 / 담당자',
+                'persons.extraLabelPrefix': '추가 인원',
+                'persons.removeBtn': '제거',
+                'persons.name': '성함', 'persons.namePh': '성함을 입력하세요',
+                'persons.position': '직책', 'persons.positionPh': '예: 대표이사, 팀장',
+                'persons.mobile': '모바일', 'persons.email': '이메일',
+                'persons.cardImgLabel': '명함 이미지 첨부',
+                'persons.cardImgSelect': '디지털 명함 또는 사진 선택',
+                'persons.cardImgSub': 'PNG, JPG 파일 · 최대 5MB',
+                'persons.feeDetailExtra': '등록 인원 {count}명, 추가 인원 {extra}명',
+                'persons.feeDetailNone': '등록 인원 {count}명, 추가 인원 없음',
+                'common.currencyUnit': '원',
+                'validate.companyRequired': '회사명을 입력해주세요.',
+                'validate.biznoRequired': '사업자등록번호를 입력해주세요.',
+                'validate.webRequired': '홈페이지를 입력해주세요.',
+                'validate.expertiseRequired': '전문분야를 입력해주세요.',
+                'validate.logoRequired': '회사 로고를 첨부해주세요.',
+                'validate.bizregRequired': '사업자등록증을 첨부해주세요.',
+                'validate.brochureRequired': '회사소개서 또는 브로슈어를 첨부해주세요.',
+                'validate.repNameRequired': '대표자 성함을 입력해주세요.',
+                'validate.repPositionRequired': '대표자 직책을 입력해주세요.',
+                'validate.repMobileRequired': '대표자 모바일을 입력해주세요.',
+                'validate.repEmailRequired': '대표자 이메일을 입력해주세요.',
+                'validate.extraNameRequired': '추가 인원 성함을 입력해주세요.',
+                'validate.extraPositionRequired': '추가 인원 직책을 입력해주세요.',
+                'validate.extraMobileRequired': '추가 인원 모바일을 입력해주세요.',
+                'validate.extraEmailRequired': '추가 인원 이메일을 입력해주세요.',
+                'validate.nameRequired': '성함을 입력해주세요.',
+                'validate.mobileRequired': '모바일을 입력해주세요.',
+                'validate.emailRequired': '이메일을 입력해주세요.',
+                'validate.resumeRequired': '이력서 또는 CV를 첨부해주세요.',
+                'validate.referralRequired': '소부장기술융합포럼을 알게 된 경로를 선택해주세요.',
+                'validate.referralFriendNameRequired': '지인 성함을 입력해주세요.',
+                'validate.referralOtherRequired': '기타 경로를 입력해주세요.',
+                'validate.consentRequired': '개인정보 수집 및 이용에 동의해주세요.',
+                'validate.fileTooLarge': '파일이 너무 큽니다. 5MB 이하 파일을 첨부해주세요.',
+                'submit.notConfigured': '가입 신청 기능이 아직 설정되지 않았습니다.\n사무국에 문의해 주세요.',
+                'submit.uploadFailed': '{name} 업로드에 실패했습니다.',
+                'submit.serverResponseError': '서버 응답 오류',
+                'submit.serverError': '서버 오류가 발생했습니다.',
+                'submit.submitErrorPrefix': '신청 중 오류가 발생했습니다.\n',
+                'submit.progressUploading': '첨부파일 업로드 중…',
+                'submit.progressUploadingCount': '파일 업로드 중… ({cur}/{total})',
+                'submit.progressSending': '신청 정보 전송 중…',
+                'submit.progressProcessing': '처리 중…',
+                'submit.progressDone': '완료!',
+            },
+            en: {
+                'meta.title': 'SOBUJANG Tech Convergence Forum — New Member Application',
+                'hdr.title': 'SOBUJANG Tech Convergence Forum Membership Application',
+                'hdr.desc': 'Welcome to our new member registration. Add value through a network of experts.',
+                'hdr.reqNote': '* Required &nbsp;|&nbsp; Max attachment size 5MB',
+                'notcfg.title': '⚠ Application submission is not yet available',
+                'notcfg.desc': 'The membership application feature is not currently active.<br>Please contact the secretariat.',
+                'guide.cardTitle': 'Membership Registration Process',
+                'guide.step1': 'Register on the SOBUJANG Forum website',
+                'guide.step1Note': 'Registering on the website does not constitute official forum membership.',
+                'guide.step2': 'The secretariat sends a registration guide email to your registered address',
+                'guide.step2NoteLabel': 'Secretariat email:',
+                'guide.step3': 'Complete the SOBUJANG Forum membership application form',
+                'guide.step3NoteLabel': 'Application form URL:',
+                'guide.step4': 'Steering committee approval',
+                'guide.step5': 'New member status granted after annual fee payment',
+                'guide.step5Note': 'After steering committee approval, a fee payment request email will be sent.',
+                'guide.step6': 'Invitation to the KakaoTalk SOBUJANG Forum group chat, introduction of the new member by the secretariat, and greeting from the new member',
+                'guide.step7': 'Membership is maintained with annual fee payment each year thereafter',
+                'fee.cardTitle': 'Annual Membership Fee',
+                'fee.corpLabel': 'Corporate Member',
+                'fee.corpAmount': 'KRW 700,000 / year',
+                'fee.corpDesc': 'Free registration for up to 2 people; KRW 100,000/year for each additional person',
+                'fee.indLabel': 'Individual Member',
+                'fee.indAmount': 'KRW 100,000 / year',
+                'fee.indDesc': 'For individuals who cannot represent an organization, such as large-company employees, university professors, or public institution staff',
+                'type.cardTitle': '01. Select Membership Type',
+                'type.corpTitle': 'Corporate Member',
+                'type.corpSub': 'Register as a company or organization',
+                'type.indTitle': 'Individual Member',
+                'type.indSub': 'Register as an individual',
+                'corp.cardTitle': '02. Company Basic Information',
+                'corp.company': 'Company name',
+                'corp.companyPh': 'e.g. ABC Co., Ltd.',
+                'corp.bizno': 'Business registration number',
+                'corp.category': 'Category',
+                'corp.region': 'Region',
+                'corp.website': 'Website',
+                'corp.expertise': 'Field of expertise',
+                'corp.expertisePh': 'e.g. Semiconductors, Batteries',
+                'corp.address': 'Address',
+                'corp.addressPh': 'Business address',
+                'cat.material': 'Materials', 'cat.part': 'Components', 'cat.equipment': 'Equipment',
+                'cat.university': 'University', 'cat.institute': 'Research Institute', 'cat.investment': 'Investment', 'cat.other': 'Other',
+                'common.select': 'Select',
+                'common.optional': '(Optional)',
+                'region.seoul': 'Seoul', 'region.gyeonggi': 'Gyeonggi', 'region.incheon': 'Incheon', 'region.busan': 'Busan',
+                'region.daegu': 'Daegu', 'region.gwangju': 'Gwangju', 'region.daejeon': 'Daejeon', 'region.ulsan': 'Ulsan', 'region.other': 'Other',
+                'corp.docsTitle': 'Company Document Attachments',
+                'corp.logo': 'Company logo (PNG)',
+                'corp.logoLbl': 'Logo image',
+                'corp.logoSub': 'PNG / JPG · Drag or click',
+                'corp.bizreg': 'Business registration certificate',
+                'corp.bizregSub': 'PDF / Image · Drag or click',
+                'corp.brochure': 'Company profile / Brochure',
+                'corp.brochureLbl': 'Company profile',
+                'corp.brochureSub': 'PDF / PPT / Image · Drag or click',
+                'persons.cardTitle': '03. Member Personnel Information',
+                'persons.cardSub': 'First 2 people free · KRW 100,000/year per additional person',
+                'persons.addBtn': 'Add person',
+                'persons.feeLabel': 'Estimated corporate annual fee',
+                'ind.cardTitle': '02. Personal Basic Information',
+                'ind.name': 'Name', 'ind.namePh': 'e.g. John Doe',
+                'ind.position': 'Title / Position', 'ind.positionPh': 'e.g. Professor, Research Fellow, Director',
+                'ind.mobile': 'Mobile', 'ind.email': 'Email',
+                'ind.expertise': 'Field of expertise', 'ind.expertisePh': 'e.g. Energy, Semiconductors',
+                'ind.orgTitle': 'Affiliated Organization Information',
+                'ind.orgName': 'Organization name', 'ind.orgNamePh': 'e.g. Korea University, ABC Research Institute',
+                'ind.orgType': 'Organization type',
+                'orgtype.university': 'University / Graduate School', 'orgtype.institute': 'Research Institute / Researcher',
+                'orgtype.company': 'Company', 'orgtype.public': 'Public Institution / Government', 'orgtype.association': 'Association / Organization',
+                'ind.dept': 'Department', 'ind.deptPh': 'e.g. Business Administration Dept., R&D Center',
+                'ind.address': 'Address', 'ind.addressPh': 'Organization or personal address',
+                'ind.filesTitle': 'File Attachments',
+                'ind.icard': 'Business card image', 'ind.icardSub': 'PNG / JPG · Front or back',
+                'ind.resume': 'Resume / CV', 'ind.resumeLbl': 'Attach resume', 'ind.resumeSub': 'PDF / Word / Image',
+                'referral.cardTitle': 'How You Heard About Us',
+                'referral.question': 'How did you hear about the SOBUJANG Forum?',
+                'referral.homepage': 'Website', 'referral.friend': 'Referral from an acquaintance', 'referral.exhibition': 'Exhibition visit',
+                'referral.friendName': "Referrer's name", 'referral.friendNamePh': 'Enter the name of the person who referred you',
+                'referral.otherLabel': 'Other (please specify)', 'referral.otherPh': 'Please describe how you heard about us',
+                'consent.title': 'I agree to the collection and use of personal information.',
+                'consent.desc': 'The secretariat may access your name, contact information, email, affiliation, and attached documents as needed for reviewing your membership application, approval notices, annual fee payment guidance, group chat invitations, and other forum operation purposes.',
+                'submit.btn': 'Submit Application',
+                'submit.notice': 'Your submission will be reviewed by the secretariat, and you will be notified individually.<br>Annual fee: Corporate KRW 700,000 (2 people included) · Individual KRW 100,000',
+                'success.title': 'Your application has been submitted successfully',
+                'success.desc': 'Thank you for completing your SOBUJANG Forum membership application.<br>After review by the secretariat, you will receive an email with steering committee approval and annual fee payment instructions.',
+                'success.backBtn': 'Start a new application',
+                'persons.repLabel': 'Representative / Contact',
+                'persons.extraLabelPrefix': 'Additional Member',
+                'persons.removeBtn': 'Remove',
+                'persons.name': 'Name', 'persons.namePh': 'Enter name',
+                'persons.position': 'Title', 'persons.positionPh': 'e.g. CEO, Team Lead',
+                'persons.mobile': 'Mobile', 'persons.email': 'Email',
+                'persons.cardImgLabel': 'Attach business card image',
+                'persons.cardImgSelect': 'Select digital card or photo',
+                'persons.cardImgSub': 'PNG, JPG files · Max 5MB',
+                'persons.feeDetailExtra': '{count} registered members, {extra} additional',
+                'persons.feeDetailNone': '{count} registered members, no additional members',
+                'common.currencyUnit': ' KRW',
+                'validate.companyRequired': 'Please enter the company name.',
+                'validate.biznoRequired': 'Please enter the business registration number.',
+                'validate.webRequired': 'Please enter the website.',
+                'validate.expertiseRequired': 'Please enter the field of expertise.',
+                'validate.logoRequired': 'Please attach the company logo.',
+                'validate.bizregRequired': 'Please attach the business registration certificate.',
+                'validate.brochureRequired': 'Please attach a company profile or brochure.',
+                'validate.repNameRequired': "Please enter the representative's name.",
+                'validate.repPositionRequired': "Please enter the representative's title.",
+                'validate.repMobileRequired': "Please enter the representative's mobile number.",
+                'validate.repEmailRequired': "Please enter the representative's email.",
+                'validate.extraNameRequired': "Please enter the additional member's name.",
+                'validate.extraPositionRequired': "Please enter the additional member's title.",
+                'validate.extraMobileRequired': "Please enter the additional member's mobile number.",
+                'validate.extraEmailRequired': "Please enter the additional member's email.",
+                'validate.nameRequired': 'Please enter your name.',
+                'validate.mobileRequired': 'Please enter your mobile number.',
+                'validate.emailRequired': 'Please enter your email.',
+                'validate.resumeRequired': 'Please attach a resume or CV.',
+                'validate.referralRequired': 'Please select how you heard about the SOBUJANG Forum.',
+                'validate.referralFriendNameRequired': "Please enter the referrer's name.",
+                'validate.referralOtherRequired': 'Please describe how you heard about us.',
+                'validate.consentRequired': 'Please agree to the collection and use of personal information.',
+                'validate.fileTooLarge': 'The file is too large. Please attach a file under 5MB.',
+                'submit.notConfigured': 'The application feature is not yet configured.\nPlease contact the secretariat.',
+                'submit.uploadFailed': 'Failed to upload {name}.',
+                'submit.serverResponseError': 'Server response error',
+                'submit.serverError': 'A server error occurred.',
+                'submit.submitErrorPrefix': 'An error occurred while submitting.\n',
+                'submit.progressUploading': 'Uploading attachments…',
+                'submit.progressUploadingCount': 'Uploading files… ({cur}/{total})',
+                'submit.progressSending': 'Sending application information…',
+                'submit.progressProcessing': 'Processing…',
+                'submit.progressDone': 'Done!',
+            },
+            ja: {
+                'meta.title': '素材・部品・装備技術融合フォーラム(SOBUJANG) — 新規会員加入申請',
+                'hdr.title': '素材・部品・装備技術融合フォーラム(SOBUJANG) 会員加入申請',
+                'hdr.desc': '新規会員登録を歓迎します。専門性のあるネットワークを通じて価値を高めましょう。',
+                'hdr.reqNote': '* 必須項目 &nbsp;|&nbsp; 最大添付容量 5MB',
+                'notcfg.title': '⚠ 申請受付を準備中です',
+                'notcfg.desc': '現在、加入申請機能が有効化されていません。<br>事務局までお問い合わせください。',
+                'guide.cardTitle': '会員登録手続きのご案内',
+                'guide.step1': 'SOBUJANGフォーラムのホームページに登録',
+                'guide.step1Note': 'ホームページへの登録は、フォーラムへの正式な加入を意味しません。',
+                'guide.step2': '事務局が登録されたメールアドレスに会員登録案内メールを送信',
+                'guide.step2NoteLabel': '事務局メール:',
+                'guide.step3': 'SOBUJANGフォーラム会員加入申請書を作成',
+                'guide.step3NoteLabel': '申請書作成URL:',
+                'guide.step4': '運営委員会承認',
+                'guide.step5': '年会費納付完了後、新規会員資格を付与',
+                'guide.step5Note': '運営委員会承認後、年会費納付を依頼するメールが送信されます。',
+                'guide.step6': 'カカオトークのSOBUJANGフォーラムグループへの招待、事務局による新規会員紹介、新会員あいさつ',
+                'guide.step7': '以後、毎年年会費を納付することで会員資格を維持',
+                'fee.cardTitle': '年会費のご案内',
+                'fee.corpLabel': '法人会員',
+                'fee.corpAmount': '年70万ウォン',
+                'fee.corpDesc': '2名まで無料登録、1名追加ごとに年10万ウォン加算',
+                'fee.indLabel': '個人会員',
+                'fee.indAmount': '年10万ウォン',
+                'fee.indDesc': '大企業の従業員、大学教授、公共機関職員など、個人が団体を代表できない場合',
+                'type.cardTitle': '01. 会員区分の選択',
+                'type.corpTitle': '法人会員',
+                'type.corpSub': '企業・機関単位での加入',
+                'type.indTitle': '個人会員',
+                'type.indSub': '個人資格での加入',
+                'corp.cardTitle': '02. 企業基本情報',
+                'corp.company': '会社名',
+                'corp.companyPh': '例：株式会社◯◯',
+                'corp.bizno': '事業者登録番号',
+                'corp.category': '分類',
+                'corp.region': '地域',
+                'corp.website': 'ホームページ',
+                'corp.expertise': '専門分野',
+                'corp.expertisePh': '例：半導体、バッテリー',
+                'corp.address': '住所',
+                'corp.addressPh': '事業所住所',
+                'cat.material': '素材', 'cat.part': '部品', 'cat.equipment': '装備',
+                'cat.university': '大学', 'cat.institute': '研究所', 'cat.investment': '投資', 'cat.other': 'その他',
+                'common.select': '選択',
+                'common.optional': '（任意）',
+                'region.seoul': 'ソウル', 'region.gyeonggi': '京畿道', 'region.incheon': '仁川', 'region.busan': '釜山',
+                'region.daegu': '大邱', 'region.gwangju': '光州', 'region.daejeon': '大田', 'region.ulsan': '蔚山', 'region.other': 'その他',
+                'corp.docsTitle': '企業書類の添付',
+                'corp.logo': '会社ロゴ（PNG）',
+                'corp.logoLbl': 'ロゴ画像',
+                'corp.logoSub': 'PNG／JPG・ドラッグまたはクリック',
+                'corp.bizreg': '事業者登録証',
+                'corp.bizregSub': 'PDF／画像・ドラッグまたはクリック',
+                'corp.brochure': '会社紹介資料／ブロシュア',
+                'corp.brochureLbl': '会社紹介資料',
+                'corp.brochureSub': 'PDF／PPT／画像・ドラッグまたはクリック',
+                'persons.cardTitle': '03. 所属人員情報',
+                'persons.cardSub': '基本2名無料・追加人員1名につき年10万ウォン',
+                'persons.addBtn': '人員追加',
+                'persons.feeLabel': '予想企業年会費',
+                'ind.cardTitle': '02. 個人基本情報',
+                'ind.name': 'お名前', 'ind.namePh': '例：山田太郎',
+                'ind.position': '役職／地位', 'ind.positionPh': '例：教授、研究委員、理事',
+                'ind.mobile': '携帯電話', 'ind.email': 'メール',
+                'ind.expertise': '専門分野', 'ind.expertisePh': '例：エネルギー、半導体',
+                'ind.orgTitle': '所属機関情報',
+                'ind.orgName': '所属機関名', 'ind.orgNamePh': '例：韓国大学校、ABC研究所',
+                'ind.orgType': '機関種別',
+                'orgtype.university': '大学／大学院', 'orgtype.institute': '研究所／研究員',
+                'orgtype.company': '企業', 'orgtype.public': '公共機関／政府', 'orgtype.association': '協会／団体',
+                'ind.dept': '部署／所属', 'ind.deptPh': '例：経営学科、R&Dセンター',
+                'ind.address': '住所', 'ind.addressPh': '所属機関または個人住所',
+                'ind.filesTitle': 'ファイル添付',
+                'ind.icard': '名刺画像', 'ind.icardSub': 'PNG／JPG・表面または裏面',
+                'ind.resume': '履歴書／CV', 'ind.resumeLbl': '履歴書添付', 'ind.resumeSub': 'PDF／Word／画像',
+                'referral.cardTitle': '加入経路',
+                'referral.question': 'SOBUJANGフォーラムをどのようにお知りになりましたか？',
+                'referral.homepage': 'ホームページ', 'referral.friend': '知人紹介', 'referral.exhibition': '展示会参観',
+                'referral.friendName': '紹介者のお名前', 'referral.friendNamePh': '紹介してくださった方のお名前を入力してください',
+                'referral.otherLabel': 'その他の経路', 'referral.otherPh': 'お知りになった経路を入力してください',
+                'consent.title': '個人情報の収集および利用に同意します。',
+                'consent.desc': '会員加入申請の審査、承認案内、年会費納付案内、グループチャット招待などフォーラム運営の目的に必要な氏名、連絡先、メール、所属、添付書類の情報を事務局が確認できます。',
+                'submit.btn': '加入申請を完了する',
+                'submit.notice': '提出内容は事務局の審査後、個別にご案内いたします。<br>年会費：法人会員70万ウォン（2名含む）・個人会員10万ウォン',
+                'success.title': '申請が正常に送信されました',
+                'success.desc': 'SOBUJANGフォーラムへの加入申請を完了していただき、ありがとうございます。<br>事務局の審査後、運営委員会の承認および年会費納付手続きについてメールでご案内いたします。',
+                'success.backBtn': '新しい申請書を作成',
+                'persons.repLabel': '代表者／担当者',
+                'persons.extraLabelPrefix': '追加人員',
+                'persons.removeBtn': '削除',
+                'persons.name': 'お名前', 'persons.namePh': 'お名前を入力してください',
+                'persons.position': '役職', 'persons.positionPh': '例：代表理事、チーム長',
+                'persons.mobile': '携帯電話', 'persons.email': 'メール',
+                'persons.cardImgLabel': '名刺画像添付',
+                'persons.cardImgSelect': 'デジタル名刺または写真を選択',
+                'persons.cardImgSub': 'PNG、JPGファイル・最大5MB',
+                'persons.feeDetailExtra': '登録人員{count}名、追加人員{extra}名',
+                'persons.feeDetailNone': '登録人員{count}名、追加人員なし',
+                'common.currencyUnit': 'ウォン',
+                'validate.companyRequired': '会社名を入力してください。',
+                'validate.biznoRequired': '事業者登録番号を入力してください。',
+                'validate.webRequired': 'ホームページを入力してください。',
+                'validate.expertiseRequired': '専門分野を入力してください。',
+                'validate.logoRequired': '会社ロゴを添付してください。',
+                'validate.bizregRequired': '事業者登録証を添付してください。',
+                'validate.brochureRequired': '会社紹介資料またはブロシュアを添付してください。',
+                'validate.repNameRequired': '代表者のお名前を入力してください。',
+                'validate.repPositionRequired': '代表者の役職を入力してください。',
+                'validate.repMobileRequired': '代表者の携帯電話番号を入力してください。',
+                'validate.repEmailRequired': '代表者のメールアドレスを入力してください。',
+                'validate.extraNameRequired': '追加人員のお名前を入力してください。',
+                'validate.extraPositionRequired': '追加人員の役職を入力してください。',
+                'validate.extraMobileRequired': '追加人員の携帯電話番号を入力してください。',
+                'validate.extraEmailRequired': '追加人員のメールアドレスを入力してください。',
+                'validate.nameRequired': 'お名前を入力してください。',
+                'validate.mobileRequired': '携帯電話番号を入力してください。',
+                'validate.emailRequired': 'メールアドレスを入力してください。',
+                'validate.resumeRequired': '履歴書またはCVを添付してください。',
+                'validate.referralRequired': 'SOBUJANGフォーラムを知った経路を選択してください。',
+                'validate.referralFriendNameRequired': '紹介者のお名前を入力してください。',
+                'validate.referralOtherRequired': 'その他の経路を入力してください。',
+                'validate.consentRequired': '個人情報の収集および利用に同意してください。',
+                'validate.fileTooLarge': 'ファイルが大きすぎます。5MB以下のファイルを添付してください。',
+                'submit.notConfigured': '加入申請機能はまだ設定されていません。\n事務局までお問い合わせください。',
+                'submit.uploadFailed': '{name}のアップロードに失敗しました。',
+                'submit.serverResponseError': 'サーバー応答エラー',
+                'submit.serverError': 'サーバーエラーが発生しました。',
+                'submit.submitErrorPrefix': '申請中にエラーが発生しました。\n',
+                'submit.progressUploading': '添付ファイルをアップロード中…',
+                'submit.progressUploadingCount': 'ファイルアップロード中…（{cur}/{total}）',
+                'submit.progressSending': '申請情報送信中…',
+                'submit.progressProcessing': '処理中…',
+                'submit.progressDone': '完了！',
+            },
+            zh: {
+                'meta.title': '材料·零部件·装备技术融合论坛(SOBUJANG) — 新会员加入申请',
+                'hdr.title': '材料·零部件·装备技术融合论坛(SOBUJANG) 会员加入申请',
+                'hdr.desc': '欢迎申请加入新会员。通过专业的网络共创价值。',
+                'hdr.reqNote': '* 必填项 &nbsp;|&nbsp; 最大附件容量 5MB',
+                'notcfg.title': '⚠ 申请受理准备中',
+                'notcfg.desc': '当前入会申请功能尚未启用。<br>请联系秘书处。',
+                'guide.cardTitle': '会员注册流程指南',
+                'guide.step1': '注册SOBUJANG论坛官网',
+                'guide.step1Note': '注册官网并不代表正式加入论坛。',
+                'guide.step2': '秘书处向注册邮箱发送会员注册指南邮件',
+                'guide.step2NoteLabel': '秘书处邮箱:',
+                'guide.step3': '填写SOBUJANG论坛会员入会申请表',
+                'guide.step3NoteLabel': '申请表填写网址:',
+                'guide.step4': '运营委员会审批',
+                'guide.step5': '缴纳年费后授予新会员资格',
+                'guide.step5Note': '运营委员会审批通过后，将发送年费缴纳通知邮件。',
+                'guide.step6': '邀请加入SOBUJANG论坛KakaoTalk群组，秘书处介绍新会员，新会员自我介绍',
+                'guide.step7': '此后每年缴纳年费即可维持会员资格',
+                'fee.cardTitle': '年费说明',
+                'fee.corpLabel': '企业会员',
+                'fee.corpAmount': '每年70万韩元',
+                'fee.corpDesc': '最多2人免费登记，每增加1人每年加收10万韩元',
+                'fee.indLabel': '个人会员',
+                'fee.indAmount': '每年10万韩元',
+                'fee.indDesc': '适用于大企业员工、大学教授、公共机构从业人员等个人无法代表团体的情况',
+                'type.cardTitle': '01. 选择会员类型',
+                'type.corpTitle': '企业会员',
+                'type.corpSub': '以企业/机构为单位加入',
+                'type.indTitle': '个人会员',
+                'type.indSub': '以个人身份加入',
+                'corp.cardTitle': '02. 企业基本信息',
+                'corp.company': '公司名称',
+                'corp.companyPh': '例：XX有限公司',
+                'corp.bizno': '营业执照注册号',
+                'corp.category': '分类',
+                'corp.region': '地区',
+                'corp.website': '官网',
+                'corp.expertise': '专业领域',
+                'corp.expertisePh': '例：半导体、电池',
+                'corp.address': '地址',
+                'corp.addressPh': '营业地址',
+                'cat.material': '材料', 'cat.part': '零部件', 'cat.equipment': '装备',
+                'cat.university': '大学', 'cat.institute': '研究所', 'cat.investment': '投资', 'cat.other': '其他',
+                'common.select': '请选择',
+                'common.optional': '（选填）',
+                'region.seoul': '首尔', 'region.gyeonggi': '京畿道', 'region.incheon': '仁川', 'region.busan': '釜山',
+                'region.daegu': '大邱', 'region.gwangju': '光州', 'region.daejeon': '大田', 'region.ulsan': '蔚山', 'region.other': '其他',
+                'corp.docsTitle': '企业资料上传',
+                'corp.logo': '公司标志（PNG）',
+                'corp.logoLbl': '标志图片',
+                'corp.logoSub': 'PNG / JPG · 拖拽或点击上传',
+                'corp.bizreg': '营业执照',
+                'corp.bizregSub': 'PDF / 图片 · 拖拽或点击上传',
+                'corp.brochure': '公司简介 / 宣传册',
+                'corp.brochureLbl': '公司简介',
+                'corp.brochureSub': 'PDF / PPT / 图片 · 拖拽或点击上传',
+                'persons.cardTitle': '03. 所属人员信息',
+                'persons.cardSub': '基本2人免费 · 每增加1人每年10万韩元',
+                'persons.addBtn': '添加人员',
+                'persons.feeLabel': '预计企业年费',
+                'ind.cardTitle': '02. 个人基本信息',
+                'ind.name': '姓名', 'ind.namePh': '例：张三',
+                'ind.position': '职务 / 职位', 'ind.positionPh': '例：教授、研究员、理事',
+                'ind.mobile': '手机', 'ind.email': '邮箱',
+                'ind.expertise': '专业领域', 'ind.expertisePh': '例：能源、半导体',
+                'ind.orgTitle': '所属机构信息',
+                'ind.orgName': '所属机构名称', 'ind.orgNamePh': '例：韩国大学、ABC研究所',
+                'ind.orgType': '机构类型',
+                'orgtype.university': '大学 / 研究生院', 'orgtype.institute': '研究所 / 研究员',
+                'orgtype.company': '企业', 'orgtype.public': '公共机构 / 政府', 'orgtype.association': '协会 / 团体',
+                'ind.dept': '部门 / 所属', 'ind.deptPh': '例：经营学系、研发中心',
+                'ind.address': '地址', 'ind.addressPh': '所属机构或个人地址',
+                'ind.filesTitle': '文件上传',
+                'ind.icard': '名片图片', 'ind.icardSub': 'PNG / JPG · 正面或背面',
+                'ind.resume': '简历 / CV', 'ind.resumeLbl': '上传简历', 'ind.resumeSub': 'PDF / Word / 图片',
+                'referral.cardTitle': '了解渠道',
+                'referral.question': '您是如何了解到SOBUJANG论坛的？',
+                'referral.homepage': '官网', 'referral.friend': '熟人介绍', 'referral.exhibition': '参观展会',
+                'referral.friendName': '介绍人姓名', 'referral.friendNamePh': '请输入介绍人姓名',
+                'referral.otherLabel': '其他渠道', 'referral.otherPh': '请说明您了解到的渠道',
+                'consent.title': '我同意收集和使用个人信息。',
+                'consent.desc': '秘书处可查看您的姓名、联系方式、邮箱、所属单位及上传文件等信息，用于审核入会申请、发送批准通知、年费缴纳提醒、群组邀请等论坛运营目的。',
+                'submit.btn': '提交入会申请',
+                'submit.notice': '提交内容将由秘书处审核后单独通知。<br>年费：企业会员70万韩元（含2人）· 个人会员10万韩元',
+                'success.title': '申请已成功提交',
+                'success.desc': '感谢您完成SOBUJANG论坛入会申请。<br>秘书处审核后，将通过邮件告知您运营委员会审批及年费缴纳流程。',
+                'success.backBtn': '填写新的申请表',
+                'persons.repLabel': '代表人 / 负责人',
+                'persons.extraLabelPrefix': '追加人员',
+                'persons.removeBtn': '删除',
+                'persons.name': '姓名', 'persons.namePh': '请输入姓名',
+                'persons.position': '职务', 'persons.positionPh': '例：总经理、组长',
+                'persons.mobile': '手机', 'persons.email': '邮箱',
+                'persons.cardImgLabel': '上传名片图片',
+                'persons.cardImgSelect': '选择电子名片或照片',
+                'persons.cardImgSub': 'PNG、JPG文件 · 最大5MB',
+                'persons.feeDetailExtra': '登记人员{count}人，追加人员{extra}人',
+                'persons.feeDetailNone': '登记人员{count}人，无追加人员',
+                'common.currencyUnit': '韩元',
+                'validate.companyRequired': '请输入公司名称。',
+                'validate.biznoRequired': '请输入营业执照注册号。',
+                'validate.webRequired': '请输入官网地址。',
+                'validate.expertiseRequired': '请输入专业领域。',
+                'validate.logoRequired': '请上传公司标志。',
+                'validate.bizregRequired': '请上传营业执照。',
+                'validate.brochureRequired': '请上传公司简介或宣传册。',
+                'validate.repNameRequired': '请输入代表人姓名。',
+                'validate.repPositionRequired': '请输入代表人职务。',
+                'validate.repMobileRequired': '请输入代表人手机号码。',
+                'validate.repEmailRequired': '请输入代表人邮箱。',
+                'validate.extraNameRequired': '请输入追加人员姓名。',
+                'validate.extraPositionRequired': '请输入追加人员职务。',
+                'validate.extraMobileRequired': '请输入追加人员手机号码。',
+                'validate.extraEmailRequired': '请输入追加人员邮箱。',
+                'validate.nameRequired': '请输入姓名。',
+                'validate.mobileRequired': '请输入手机号码。',
+                'validate.emailRequired': '请输入邮箱。',
+                'validate.resumeRequired': '请上传简历或CV。',
+                'validate.referralRequired': '请选择您了解SOBUJANG论坛的渠道。',
+                'validate.referralFriendNameRequired': '请输入介绍人姓名。',
+                'validate.referralOtherRequired': '请填写其他渠道。',
+                'validate.consentRequired': '请同意收集和使用个人信息。',
+                'validate.fileTooLarge': '文件过大，请上传5MB以下的文件。',
+                'submit.notConfigured': '入会申请功能尚未配置。\n请联系秘书处。',
+                'submit.uploadFailed': '{name} 上传失败。',
+                'submit.serverResponseError': '服务器响应错误',
+                'submit.serverError': '服务器发生错误。',
+                'submit.submitErrorPrefix': '提交时发生错误。\n',
+                'submit.progressUploading': '正在上传附件…',
+                'submit.progressUploadingCount': '正在上传文件…（{cur}/{total}）',
+                'submit.progressSending': '正在发送申请信息…',
+                'submit.progressProcessing': '处理中…',
+                'submit.progressDone': '完成！',
+            },
+        };
+
+        let currentLang = localStorage.getItem('sbj_lang') || 'ko';
+
+        function t(key, vars) {
+            let str = (translations[currentLang] && translations[currentLang][key]) ?? translations.ko[key] ?? key;
+            if (vars) {
+                Object.keys(vars).forEach(k => { str = str.replaceAll(`{${k}}`, vars[k]); });
+            }
+            return str;
+        }
+
+        function formatKRW(amount) {
+            const localeMap = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' };
+            return amount.toLocaleString(localeMap[currentLang] || 'ko-KR') + t('common.currencyUnit');
+        }
+
+        function applyTranslations() {
+            document.documentElement.lang = currentLang;
+            document.title = t('meta.title');
+            document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+            renum();
+        }
+
+        function setLang(lang) {
+            if (!translations[lang] || lang === currentLang) return;
+            currentLang = lang;
+            localStorage.setItem('sbj_lang', lang);
+            applyTranslations();
+        }
 
         // ── 상태 ──────────────────────────────────────────────────
         let curType = '기업';
@@ -1484,37 +2100,37 @@
             div.innerHTML = `
     <div class="pb-hdr">
       <div class="pnum">${idx + 1}</div>
-      <div class="plbl">${first ? '대표자 / 담당자 정보' : `추가 인원 정보 (${idx})`}</div>
-      ${!first ? `<button class="prm" type="button" onclick="rmPerson(${idx})">제거</button>` : ''}
+      <div class="plbl"></div>
+      ${!first ? `<button class="prm" type="button" onclick="rmPerson(${idx})" data-i18n="persons.removeBtn">제거</button>` : ''}
     </div>
     <div class="pb-body">
       <div class="grid2">
         <div class="fg">
-          <label>성함 <span class="r">*</span></label>
-          <input class="fi pn" id="p${idx}-n" placeholder="성함을 입력하세요">
+          <label><span data-i18n="persons.name">성함</span> <span class="r">*</span></label>
+          <input class="fi pn" id="p${idx}-n" placeholder="성함을 입력하세요" data-i18n-placeholder="persons.namePh">
         </div>
         <div class="fg">
-          <label>직책 <span class="r">*</span></label>
-          <input class="fi pp" id="p${idx}-p" placeholder="예: 대표이사, 팀장">
+          <label><span data-i18n="persons.position">직책</span> <span class="r">*</span></label>
+          <input class="fi pp" id="p${idx}-p" placeholder="예: 대표이사, 팀장" data-i18n-placeholder="persons.positionPh">
         </div>
         <div class="fg">
-          <label>모바일 <span class="r">*</span></label>
+          <label><span data-i18n="persons.mobile">모바일</span> <span class="r">*</span></label>
           <input class="fi pm" id="p${idx}-m" placeholder="010-0000-0000" oninput="fmtMobile(this)">
         </div>
         <div class="fg">
-          <label>이메일 <span class="r">*</span></label>
+          <label><span data-i18n="persons.email">이메일</span> <span class="r">*</span></label>
           <input class="fi pe" id="p${idx}-e" type="email" placeholder="example@email.com">
         </div>
       </div>
       <div class="fg" style="margin-top:12px; margin-bottom:0;">
-        <label>명함 이미지 첨부</label>
+        <label data-i18n="persons.cardImgLabel">명함 이미지 첨부</label>
         <div class="fua" id="drop-card-${idx}"
           ondragover="dov(event,this)" ondragleave="dlv(this)" ondrop="dop(event,'card_${idx}')">
           <input type="file" id="file-card-${idx}" accept="image/*"
             onchange="hf(event,'card_${idx}')">
           <div class="fi-ico">🪪</div>
-          <div class="fi-lbl">디지털 명함 또는 사진 선택</div>
-          <div class="fi-sub">PNG, JPG 파일 · 최대 5MB</div>
+          <div class="fi-lbl" data-i18n="persons.cardImgSelect">디지털 명함 또는 사진 선택</div>
+          <div class="fi-sub" data-i18n="persons.cardImgSub">PNG, JPG 파일 · 최대 5MB</div>
         </div>
         <div class="fprev" id="prev-card-${idx}">
           <img id="prev-card-${idx}-img" src="" alt="">
@@ -1525,7 +2141,7 @@
       </div>
     </div>`;
             wrap.appendChild(div);
-            renum();
+            applyTranslations();
         }
 
         function rmPerson(idx) {
@@ -1540,7 +2156,7 @@
                 const n = b.querySelector('.pnum');
                 const l = b.querySelector('.plbl');
                 if (n) n.textContent = i + 1;
-                if (l) l.textContent = i === 0 ? '대표자 / 담당자' : `추가 인원 ${i}`;
+                if (l) l.textContent = i === 0 ? t('persons.repLabel') : `${t('persons.extraLabelPrefix')} ${i}`;
             });
             updateCorpFee();
         }
@@ -1551,9 +2167,11 @@
             const fee = 700000 + extra * 100000;
             const amount = document.getElementById('corp-fee-amount');
             const detail = document.getElementById('corp-fee-detail');
-            if (amount) amount.textContent = fee.toLocaleString('ko-KR') + '원';
+            if (amount) amount.textContent = formatKRW(fee);
             if (detail) {
-                detail.textContent = `등록 인원 ${count}명, 추가 인원 ${extra ? `${extra}명` : '없음'}`;
+                detail.textContent = extra
+                    ? t('persons.feeDetailExtra', { count, extra })
+                    : t('persons.feeDetailNone', { count });
             }
         }
 
@@ -1594,7 +2212,7 @@
 
         function store(key, file) {
             if (file.size > MAX_FILE_SIZE) {
-                alert('파일이 너무 큽니다. 5MB 이하 파일을 첨부해주세요.');
+                alert(t('validate.fileTooLarge'));
                 rf(key);
                 return false;
             }
@@ -1678,48 +2296,48 @@
         function validate() {
             if (curType === '기업') {
                 const co = v('c-company');
-                if (!co) { alert('회사명을 입력해주세요.'); focus('c-company'); return false; }
-                if (!v('c-bizno')) { alert('사업자등록번호를 입력해주세요.'); focus('c-bizno'); return false; }
-                if (!v('c-web')) { alert('홈페이지를 입력해주세요.'); focus('c-web'); return false; }
-                if (!v('c-expertise')) { alert('전문분야를 입력해주세요.'); focus('c-expertise'); return false; }
-                if (!fileStore.logo) { alert('회사 로고를 첨부해주세요.'); focus('file-logo'); return false; }
-                if (!fileStore.bizreg) { alert('사업자등록증을 첨부해주세요.'); focus('file-bizreg'); return false; }
-                if (!fileStore.brochure) { alert('회사소개서 또는 브로슈어를 첨부해주세요.'); focus('file-brochure'); return false; }
+                if (!co) { alert(t('validate.companyRequired')); focus('c-company'); return false; }
+                if (!v('c-bizno')) { alert(t('validate.biznoRequired')); focus('c-bizno'); return false; }
+                if (!v('c-web')) { alert(t('validate.webRequired')); focus('c-web'); return false; }
+                if (!v('c-expertise')) { alert(t('validate.expertiseRequired')); focus('c-expertise'); return false; }
+                if (!fileStore.logo) { alert(t('validate.logoRequired')); focus('file-logo'); return false; }
+                if (!fileStore.bizreg) { alert(t('validate.bizregRequired')); focus('file-bizreg'); return false; }
+                if (!fileStore.brochure) { alert(t('validate.brochureRequired')); focus('file-brochure'); return false; }
                 const ps = getPersons();
-                if (!ps.length || !ps[0].name) { alert('대표자 성함을 입력해주세요.'); focus(`p0-n`); return false; }
-                if (!ps[0].position) { alert('대표자 직책을 입력해주세요.'); focus(`p0-p`); return false; }
-                if (!ps[0].mobile) { alert('대표자 모바일을 입력해주세요.'); focus(`p0-m`); return false; }
-                if (!ps[0].email) { alert('대표자 이메일을 입력해주세요.'); focus(`p0-e`); return false; }
+                if (!ps.length || !ps[0].name) { alert(t('validate.repNameRequired')); focus(`p0-n`); return false; }
+                if (!ps[0].position) { alert(t('validate.repPositionRequired')); focus(`p0-p`); return false; }
+                if (!ps[0].mobile) { alert(t('validate.repMobileRequired')); focus(`p0-m`); return false; }
+                if (!ps[0].email) { alert(t('validate.repEmailRequired')); focus(`p0-e`); return false; }
                 for (const p of ps.slice(1)) {
-                    if (!p.name) { alert('추가 인원 성함을 입력해주세요.'); focus(`p${p._idx}-n`); return false; }
-                    if (!p.position) { alert('추가 인원 직책을 입력해주세요.'); focus(`p${p._idx}-p`); return false; }
-                    if (!p.mobile) { alert('추가 인원 모바일을 입력해주세요.'); focus(`p${p._idx}-m`); return false; }
-                    if (!p.email) { alert('추가 인원 이메일을 입력해주세요.'); focus(`p${p._idx}-e`); return false; }
+                    if (!p.name) { alert(t('validate.extraNameRequired')); focus(`p${p._idx}-n`); return false; }
+                    if (!p.position) { alert(t('validate.extraPositionRequired')); focus(`p${p._idx}-p`); return false; }
+                    if (!p.mobile) { alert(t('validate.extraMobileRequired')); focus(`p${p._idx}-m`); return false; }
+                    if (!p.email) { alert(t('validate.extraEmailRequired')); focus(`p${p._idx}-e`); return false; }
                 }
             } else {
-                if (!v('i-name')) { alert('성함을 입력해주세요.'); focus('i-name'); return false; }
-                if (!v('i-mobile')) { alert('모바일을 입력해주세요.'); focus('i-mobile'); return false; }
-                if (!v('i-email')) { alert('이메일을 입력해주세요.'); focus('i-email'); return false; }
-                if (!fileStore.resume) { alert('이력서 또는 CV를 첨부해주세요.'); focus('file-resume'); return false; }
+                if (!v('i-name')) { alert(t('validate.nameRequired')); focus('i-name'); return false; }
+                if (!v('i-mobile')) { alert(t('validate.mobileRequired')); focus('i-mobile'); return false; }
+                if (!v('i-email')) { alert(t('validate.emailRequired')); focus('i-email'); return false; }
+                if (!fileStore.resume) { alert(t('validate.resumeRequired')); focus('file-resume'); return false; }
             }
             const referralSource = getReferralSource();
             if (!referralSource) {
-                alert('소부장기술융합포럼을 알게 된 경로를 선택해주세요.');
+                alert(t('validate.referralRequired'));
                 document.querySelector('input[name="referral-source"]')?.focus();
                 return false;
             }
             if (referralSource === '지인 소개' && !v('referral-name')) {
-                alert('지인 성함을 입력해주세요.');
+                alert(t('validate.referralFriendNameRequired'));
                 focus('referral-name');
                 return false;
             }
             if (referralSource === '기타' && !v('referral-other')) {
-                alert('기타 경로를 입력해주세요.');
+                alert(t('validate.referralOtherRequired'));
                 focus('referral-other');
                 return false;
             }
             if (!document.getElementById('privacy-consent')?.checked) {
-                alert('개인정보 수집 및 이용에 동의해주세요.');
+                alert(t('validate.consentRequired'));
                 focus('privacy-consent');
                 return false;
             }
@@ -1779,7 +2397,7 @@
         // ── 제출 ─────────────────────────────────────────────────
         async function doSubmit() {
             if (!SUBMIT_URL || SUBMIT_URL.includes('your-app')) {
-                alert('가입 신청 기능이 아직 설정되지 않았습니다.\n사무국에 문의해 주세요.');
+                alert(t('submit.notConfigured'));
                 return;
             }
             if (!validate()) return;
@@ -1807,7 +2425,7 @@
                 const uploadedFiles = [];
 
                 if (fileEntries.length > 0) {
-                    setP(5, '첨부파일 업로드 중…');
+                    setP(5, t('submit.progressUploading'));
                     for (let i = 0; i < fileEntries.length; i++) {
                         const [key, file] = fileEntries[i];
                         const fileType = getFileType(key);
@@ -1824,21 +2442,21 @@
                             let uploadData = null;
                             try { uploadData = await uploadRes.json(); } catch { }
                             if (!uploadRes.ok) {
-                                throw new Error(uploadData?.error || `${file.name} 업로드에 실패했습니다.`);
+                                throw new Error(uploadData?.error || t('submit.uploadFailed', { name: file.name }));
                             }
                             uploadedFiles.push(withFileMeta(key, file, uploadData));
                         } catch (e) {
                             console.error('파일 업로드 실패:', key, e);
-                            throw new Error(e?.message || `${file.name} 업로드에 실패했습니다.`);
+                            throw new Error(e?.message || t('submit.uploadFailed', { name: file.name }));
                         }
 
                         setP(5 + Math.round((i + 1) / fileEntries.length * 50),
-                            `파일 업로드 중… (${i + 1}/${fileEntries.length})`);
+                            t('submit.progressUploadingCount', { cur: i + 1, total: fileEntries.length }));
                     }
                 }
 
                 // ② 폼 데이터 구성
-                setP(60, '신청 정보 전송 중…');
+                setP(60, t('submit.progressSending'));
 
                 let payload;
                 const referralSource = getReferralSource();
@@ -1897,13 +2515,13 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload),
                 });
-                setP(95, '처리 중…');
+                setP(95, t('submit.progressProcessing'));
 
                 let data;
-                try { data = await res.json(); } catch { throw new Error('서버 응답 오류'); }
-                if (!res.ok || !data.ok) throw new Error(data.error || '서버 오류가 발생했습니다.');
+                try { data = await res.json(); } catch { throw new Error(t('submit.serverResponseError')); }
+                if (!res.ok || !data.ok) throw new Error(data.error || t('submit.serverError'));
 
-                setP(100, '완료!');
+                setP(100, t('submit.progressDone'));
                 setTimeout(() => {
                     document.getElementById('form-wrap').style.display = 'none';
                     document.getElementById('success').classList.add('on');
@@ -1912,7 +2530,7 @@
 
             } catch (err) {
                 console.error(err);
-                alert('신청 중 오류가 발생했습니다.\n' + err.message);
+                alert(t('submit.submitErrorPrefix') + err.message);
                 btn.disabled = false;
                 spin.classList.remove('on');
                 pw.classList.remove('on');
