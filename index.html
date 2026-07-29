@@ -404,6 +404,13 @@
             color: var(--red);
         }
 
+        .opt {
+            font-size: 10px;
+            text-transform: none;
+            color: var(--text3);
+            margin-left: 4px;
+        }
+
         .fi {
             height: 52px;
             padding: 0 16px;
@@ -1155,11 +1162,23 @@
                     <div class="card-body">
                         <div class="grid2">
                             <div class="fg full">
+                                <label><span data-i18n="corp.country">국가</span> <span class="r">*</span></label>
+                                <select class="fi" id="c-country" onchange="updateCountryFields('c')">
+                                    <option value="대한민국" data-i18n="country.korea">대한민국</option>
+                                    <option value="일본" data-i18n="country.japan">일본</option>
+                                    <option value="중국" data-i18n="country.china">중국</option>
+                                    <option value="기타" data-i18n="country.other">기타(직접입력)</option>
+                                </select>
+                            </div>
+                            <div class="fg full conditional-field" id="c-country-other-wrap">
+                                <input class="fi" id="c-country-other" placeholder="Country name" data-i18n-placeholder="corp.countryOtherPh">
+                            </div>
+                            <div class="fg full">
                                 <label><span data-i18n="corp.company">회사명</span> <span class="r">*</span></label>
                                 <input class="fi" id="c-company" placeholder="(주)회사명" data-i18n-placeholder="corp.companyPh">
                             </div>
                             <div class="fg">
-                                <label><span data-i18n="corp.bizno">사업자등록번호</span> <span class="r">*</span></label>
+                                <label><span data-i18n="corp.bizno">사업자등록번호</span> <span class="r" id="c-bizno-req">*</span><span class="opt" id="c-bizno-opt" data-i18n="common.optional" style="display:none">(선택)</span></label>
                                 <input class="fi" id="c-bizno" placeholder="000-00-00000" maxlength="12"
                                     oninput="fmtBizNo(this)">
                             </div>
@@ -1176,7 +1195,7 @@
                                     <option value="기타" data-i18n="cat.other">기타</option>
                                 </select>
                             </div>
-                            <div class="fg">
+                            <div class="fg" id="c-region-select-wrap">
                                 <label data-i18n="corp.region">지역</label>
                                 <select class="fi" id="c-region">
                                     <option value="" data-i18n="common.select">선택</option>
@@ -1190,6 +1209,10 @@
                                     <option value="울산" data-i18n="region.ulsan">울산</option>
                                     <option value="기타" data-i18n="region.other">기타</option>
                                 </select>
+                            </div>
+                            <div class="fg" id="c-region-text-wrap" style="display:none">
+                                <label data-i18n="corp.region">지역</label>
+                                <input class="fi" id="c-region-text" placeholder="State/Province" data-i18n-placeholder="corp.regionOtherPh">
                             </div>
                             <div class="fg">
                                 <label><span data-i18n="corp.website">홈페이지</span> <span class="r">*</span></label>
@@ -1227,7 +1250,7 @@
                                 </div>
                             </div>
                             <div class="fg">
-                                <label><span data-i18n="corp.bizreg">사업자등록증</span> <span class="r">*</span></label>
+                                <label><span data-i18n="corp.bizreg">사업자등록증</span> <span class="r" id="c-bizreg-req">*</span><span class="opt" id="c-bizreg-opt" data-i18n="common.optional" style="display:none">(선택)</span></label>
                                 <div class="fua" id="drop-bizreg" ondragover="dov(event,this)" ondragleave="dlv(this)"
                                     ondrop="dop(event,'bizreg')">
                                     <input type="file" id="file-bizreg" accept="image/*,application/pdf"
@@ -1299,6 +1322,18 @@
                     <div class="card-hdr" data-i18n="ind.cardTitle">02. 개인 기본 정보</div>
                     <div class="card-body">
                         <div class="grid2">
+                            <div class="fg full">
+                                <label><span data-i18n="ind.country">국가</span> <span class="r">*</span></label>
+                                <select class="fi" id="i-country" onchange="updateCountryFields('i')">
+                                    <option value="대한민국" data-i18n="country.korea">대한민국</option>
+                                    <option value="일본" data-i18n="country.japan">일본</option>
+                                    <option value="중국" data-i18n="country.china">중국</option>
+                                    <option value="기타" data-i18n="country.other">기타(직접입력)</option>
+                                </select>
+                            </div>
+                            <div class="fg full conditional-field" id="i-country-other-wrap">
+                                <input class="fi" id="i-country-other" placeholder="Country name" data-i18n-placeholder="ind.countryOtherPh">
+                            </div>
                             <div class="fg">
                                 <label><span data-i18n="ind.name">성함</span> <span class="r">*</span></label>
                                 <input class="fi" id="i-name" placeholder="홍길동" data-i18n-placeholder="ind.namePh">
@@ -1309,7 +1344,19 @@
                             </div>
                             <div class="fg">
                                 <label><span data-i18n="ind.mobile">모바일</span> <span class="r">*</span></label>
-                                <input class="fi" id="i-mobile" placeholder="010-0000-0000" oninput="fmtMobile(this)">
+                                <div style="display:flex;gap:6px">
+                                    <select class="fi mobile-cc" id="i-mobile-cc" style="flex:0 0 84px">
+                                        <option value="+82">+82</option>
+                                        <option value="+81">+81</option>
+                                        <option value="+86">+86</option>
+                                        <option value="+1">+1</option>
+                                        <option value="+44">+44</option>
+                                        <option value="+49">+49</option>
+                                        <option value="+33">+33</option>
+                                        <option value="" data-i18n="cc.other">기타</option>
+                                    </select>
+                                    <input class="fi" id="i-mobile" placeholder="010-0000-0000" style="flex:1" oninput="fmtMobile(this, 'i-mobile-cc')">
+                                </div>
                             </div>
                             <div class="fg">
                                 <label><span data-i18n="ind.email">이메일</span> <span class="r">*</span></label>
@@ -1526,9 +1573,12 @@
                 'corp.cardTitle': '02. 기업 기본 정보',
                 'corp.company': '회사명',
                 'corp.companyPh': '(주)회사명',
+                'corp.country': '국가',
+                'corp.countryOtherPh': '국가명을 입력하세요',
                 'corp.bizno': '사업자등록번호',
                 'corp.category': '분류',
                 'corp.region': '지역',
+                'corp.regionOtherPh': '지역/주 (State/Province)',
                 'corp.website': '홈페이지',
                 'corp.expertise': '전문분야',
                 'corp.expertisePh': '예: 반도체, 배터리',
@@ -1540,6 +1590,8 @@
                 'common.optional': '(선택)',
                 'region.seoul': '서울', 'region.gyeonggi': '경기', 'region.incheon': '인천', 'region.busan': '부산',
                 'region.daegu': '대구', 'region.gwangju': '광주', 'region.daejeon': '대전', 'region.ulsan': '울산', 'region.other': '기타',
+                'country.korea': '대한민국', 'country.japan': '일본', 'country.china': '중국', 'country.other': '기타(직접입력)',
+                'cc.other': '기타',
                 'corp.docsTitle': '기업 서류 첨부',
                 'corp.logo': '회사 로고 (PNG)',
                 'corp.logoLbl': '로고 이미지',
@@ -1558,6 +1610,8 @@
                 'ind.position': '직책 / 직위', 'ind.positionPh': '예: 교수, 연구위원, 이사',
                 'ind.mobile': '모바일', 'ind.email': '이메일',
                 'ind.expertise': '전문분야', 'ind.expertisePh': '예: 에너지, 반도체',
+                'ind.country': '국가',
+                'ind.countryOtherPh': '국가명을 입력하세요',
                 'ind.orgTitle': '소속기관 정보',
                 'ind.orgName': '소속기관명', 'ind.orgNamePh': '예: 한국대학교, (주)ABC연구소',
                 'ind.orgType': '기관 유형',
@@ -1593,6 +1647,7 @@
                 'persons.feeDetailNone': '등록 인원 {count}명, 추가 인원 없음',
                 'common.currencyUnit': '원',
                 'validate.companyRequired': '회사명을 입력해주세요.',
+                'validate.countryOtherRequired': '국가명을 입력해주세요.',
                 'validate.biznoRequired': '사업자등록번호를 입력해주세요.',
                 'validate.webRequired': '홈페이지를 입력해주세요.',
                 'validate.expertiseRequired': '전문분야를 입력해주세요.',
@@ -1661,9 +1716,12 @@
                 'corp.cardTitle': '02. Company Basic Information',
                 'corp.company': 'Company name',
                 'corp.companyPh': 'e.g. ABC Co., Ltd.',
+                'corp.country': 'Country',
+                'corp.countryOtherPh': 'Enter country name',
                 'corp.bizno': 'Business registration number',
                 'corp.category': 'Category',
                 'corp.region': 'Region',
+                'corp.regionOtherPh': 'State / Province / Region',
                 'corp.website': 'Website',
                 'corp.expertise': 'Field of expertise',
                 'corp.expertisePh': 'e.g. Semiconductors, Batteries',
@@ -1675,6 +1733,8 @@
                 'common.optional': '(Optional)',
                 'region.seoul': 'Seoul', 'region.gyeonggi': 'Gyeonggi', 'region.incheon': 'Incheon', 'region.busan': 'Busan',
                 'region.daegu': 'Daegu', 'region.gwangju': 'Gwangju', 'region.daejeon': 'Daejeon', 'region.ulsan': 'Ulsan', 'region.other': 'Other',
+                'country.korea': 'South Korea', 'country.japan': 'Japan', 'country.china': 'China', 'country.other': 'Other (specify)',
+                'cc.other': 'Other',
                 'corp.docsTitle': 'Company Document Attachments',
                 'corp.logo': 'Company logo (PNG)',
                 'corp.logoLbl': 'Logo image',
@@ -1693,6 +1753,8 @@
                 'ind.position': 'Title / Position', 'ind.positionPh': 'e.g. Professor, Research Fellow, Director',
                 'ind.mobile': 'Mobile', 'ind.email': 'Email',
                 'ind.expertise': 'Field of expertise', 'ind.expertisePh': 'e.g. Energy, Semiconductors',
+                'ind.country': 'Country',
+                'ind.countryOtherPh': 'Enter country name',
                 'ind.orgTitle': 'Affiliated Organization Information',
                 'ind.orgName': 'Organization name', 'ind.orgNamePh': 'e.g. Korea University, ABC Research Institute',
                 'ind.orgType': 'Organization type',
@@ -1728,6 +1790,7 @@
                 'persons.feeDetailNone': '{count} registered members, no additional members',
                 'common.currencyUnit': ' KRW',
                 'validate.companyRequired': 'Please enter the company name.',
+                'validate.countryOtherRequired': 'Please enter the country name.',
                 'validate.biznoRequired': 'Please enter the business registration number.',
                 'validate.webRequired': 'Please enter the website.',
                 'validate.expertiseRequired': 'Please enter the field of expertise.',
@@ -1796,9 +1859,12 @@
                 'corp.cardTitle': '02. 企業基本情報',
                 'corp.company': '会社名',
                 'corp.companyPh': '例：株式会社◯◯',
+                'corp.country': '国',
+                'corp.countryOtherPh': '国名を入力してください',
                 'corp.bizno': '事業者登録番号',
                 'corp.category': '分類',
                 'corp.region': '地域',
+                'corp.regionOtherPh': '地域／州（State/Province）',
                 'corp.website': 'ホームページ',
                 'corp.expertise': '専門分野',
                 'corp.expertisePh': '例：半導体、バッテリー',
@@ -1810,6 +1876,8 @@
                 'common.optional': '（任意）',
                 'region.seoul': 'ソウル', 'region.gyeonggi': '京畿道', 'region.incheon': '仁川', 'region.busan': '釜山',
                 'region.daegu': '大邱', 'region.gwangju': '光州', 'region.daejeon': '大田', 'region.ulsan': '蔚山', 'region.other': 'その他',
+                'country.korea': '韓国', 'country.japan': '日本', 'country.china': '中国', 'country.other': 'その他（直接入力）',
+                'cc.other': 'その他',
                 'corp.docsTitle': '企業書類の添付',
                 'corp.logo': '会社ロゴ（PNG）',
                 'corp.logoLbl': 'ロゴ画像',
@@ -1828,6 +1896,8 @@
                 'ind.position': '役職／地位', 'ind.positionPh': '例：教授、研究委員、理事',
                 'ind.mobile': '携帯電話', 'ind.email': 'メール',
                 'ind.expertise': '専門分野', 'ind.expertisePh': '例：エネルギー、半導体',
+                'ind.country': '国',
+                'ind.countryOtherPh': '国名を入力してください',
                 'ind.orgTitle': '所属機関情報',
                 'ind.orgName': '所属機関名', 'ind.orgNamePh': '例：韓国大学校、ABC研究所',
                 'ind.orgType': '機関種別',
@@ -1863,6 +1933,7 @@
                 'persons.feeDetailNone': '登録人員{count}名、追加人員なし',
                 'common.currencyUnit': 'ウォン',
                 'validate.companyRequired': '会社名を入力してください。',
+                'validate.countryOtherRequired': '国名を入力してください。',
                 'validate.biznoRequired': '事業者登録番号を入力してください。',
                 'validate.webRequired': 'ホームページを入力してください。',
                 'validate.expertiseRequired': '専門分野を入力してください。',
@@ -1931,9 +2002,12 @@
                 'corp.cardTitle': '02. 企业基本信息',
                 'corp.company': '公司名称',
                 'corp.companyPh': '例：XX有限公司',
+                'corp.country': '国家',
+                'corp.countryOtherPh': '请输入国家名称',
                 'corp.bizno': '营业执照注册号',
                 'corp.category': '分类',
                 'corp.region': '地区',
+                'corp.regionOtherPh': '州/省/地区',
                 'corp.website': '官网',
                 'corp.expertise': '专业领域',
                 'corp.expertisePh': '例：半导体、电池',
@@ -1945,6 +2019,8 @@
                 'common.optional': '（选填）',
                 'region.seoul': '首尔', 'region.gyeonggi': '京畿道', 'region.incheon': '仁川', 'region.busan': '釜山',
                 'region.daegu': '大邱', 'region.gwangju': '光州', 'region.daejeon': '大田', 'region.ulsan': '蔚山', 'region.other': '其他',
+                'country.korea': '韩国', 'country.japan': '日本', 'country.china': '中国', 'country.other': '其他（请填写）',
+                'cc.other': '其他',
                 'corp.docsTitle': '企业资料上传',
                 'corp.logo': '公司标志（PNG）',
                 'corp.logoLbl': '标志图片',
@@ -1963,6 +2039,8 @@
                 'ind.position': '职务 / 职位', 'ind.positionPh': '例：教授、研究员、理事',
                 'ind.mobile': '手机', 'ind.email': '邮箱',
                 'ind.expertise': '专业领域', 'ind.expertisePh': '例：能源、半导体',
+                'ind.country': '国家',
+                'ind.countryOtherPh': '请输入国家名称',
                 'ind.orgTitle': '所属机构信息',
                 'ind.orgName': '所属机构名称', 'ind.orgNamePh': '例：韩国大学、ABC研究所',
                 'ind.orgType': '机构类型',
@@ -1998,6 +2076,7 @@
                 'persons.feeDetailNone': '登记人员{count}人，无追加人员',
                 'common.currencyUnit': '韩元',
                 'validate.companyRequired': '请输入公司名称。',
+                'validate.countryOtherRequired': '请输入国家名称。',
                 'validate.biznoRequired': '请输入营业执照注册号。',
                 'validate.webRequired': '请输入官网地址。',
                 'validate.expertiseRequired': '请输入专业领域。',
@@ -2078,6 +2157,8 @@
                 document.getElementById('sub-btn').disabled = true;
             }
             addPerson(); // 대표자 1명 기본
+            updateCountryFields('c');
+            updateCountryFields('i');
         })();
 
         // ── 회원 구분 전환 ────────────────────────────────────────
@@ -2115,7 +2196,19 @@
         </div>
         <div class="fg">
           <label><span data-i18n="persons.mobile">모바일</span> <span class="r">*</span></label>
-          <input class="fi pm" id="p${idx}-m" placeholder="010-0000-0000" oninput="fmtMobile(this)">
+          <div style="display:flex;gap:6px">
+            <select class="fi mobile-cc" id="p${idx}-m-cc" style="flex:0 0 84px">
+              <option value="+82">+82</option>
+              <option value="+81">+81</option>
+              <option value="+86">+86</option>
+              <option value="+1">+1</option>
+              <option value="+44">+44</option>
+              <option value="+49">+49</option>
+              <option value="+33">+33</option>
+              <option value="" data-i18n="cc.other">기타</option>
+            </select>
+            <input class="fi pm" id="p${idx}-m" placeholder="010-0000-0000" style="flex:1" oninput="fmtMobile(this, 'p${idx}-m-cc')">
+          </div>
         </div>
         <div class="fg">
           <label><span data-i18n="persons.email">이메일</span> <span class="r">*</span></label>
@@ -2178,11 +2271,13 @@
         function getPersons() {
             return [...document.querySelectorAll('#persons-wrap .pb')].map(b => {
                 const pidx = b.id.replace('pb-', '');
+                const mobile = b.querySelector('.pm')?.value.trim() || '';
+                const cc = b.querySelector('.mobile-cc')?.value || '';
                 return {
                     _idx: pidx,
                     name: b.querySelector('.pn')?.value.trim() || '',
                     position: b.querySelector('.pp')?.value.trim() || '',
-                    mobile: b.querySelector('.pm')?.value.trim() || '',
+                    mobile: mobile ? (cc ? `${cc} ${mobile}` : mobile) : '',
                     email: b.querySelector('.pe')?.value.trim() || '',
                 };
             });
@@ -2254,20 +2349,74 @@
             return (b / 1048576).toFixed(1) + 'MB';
         }
 
-        // ── 전화번호 포맷 ─────────────────────────────────────────
-        function fmtMobile(inp) {
+        // ── 전화번호 포맷 (국가코드가 +82일 때만 한국식 마스킹 적용) ──
+        function fmtMobile(inp, ccId) {
+            const cc = ccId ? (document.getElementById(ccId)?.value ?? '+82') : '+82';
+            if (cc !== '+82') return; // 해외 번호는 자유 입력
             let v = inp.value.replace(/\D/g, '').slice(0, 11);
             if (v.length > 7) v = v.slice(0, 3) + '-' + v.slice(3, 7) + '-' + v.slice(7);
             else if (v.length > 3) v = v.slice(0, 3) + '-' + v.slice(3);
             inp.value = v;
         }
 
-        // ── 사업자등록번호 포맷 ───────────────────────────────────
+        function getMobileWithCc(inputId, ccId) {
+            const num = v(inputId);
+            if (!num) return '';
+            const cc = document.getElementById(ccId)?.value || '';
+            return cc ? `${cc} ${num}` : num;
+        }
+
+        // ── 사업자등록번호 포맷 (한국 선택 시에만 강제 포맷) ───────
         function fmtBizNo(inp) {
+            if (getCountry('c') !== '대한민국') return; // 해외 법인은 자유 텍스트
             let v = inp.value.replace(/\D/g, '').slice(0, 10);
             if (v.length > 5) v = v.slice(0, 3) + '-' + v.slice(3, 5) + '-' + v.slice(5);
             else if (v.length > 3) v = v.slice(0, 3) + '-' + v.slice(3);
             inp.value = v;
+        }
+
+        // ── 국가 선택 ────────────────────────────────────────────
+        function getCountry(prefix) {
+            const sel = document.getElementById(`${prefix}-country`);
+            if (!sel) return '대한민국';
+            if (sel.value === '기타') return v(`${prefix}-country-other`) || '기타';
+            return sel.value;
+        }
+
+        function updateCountryFields(prefix) {
+            const isCorp = prefix === 'c';
+            const root = document.getElementById(isCorp ? 'sec-corp' : 'sec-ind');
+            const sel = document.getElementById(`${prefix}-country`);
+            const rawCountry = sel?.value || '대한민국';
+            const isKorea = rawCountry === '대한민국';
+
+            const otherWrap = document.getElementById(`${prefix}-country-other-wrap`);
+            otherWrap?.classList.toggle('on', rawCountry === '기타');
+            if (rawCountry !== '기타') {
+                const otherInput = document.getElementById(`${prefix}-country-other`);
+                if (otherInput) otherInput.value = '';
+            }
+
+            if (isCorp) {
+                const biznoReq = document.getElementById('c-bizno-req');
+                const biznoOpt = document.getElementById('c-bizno-opt');
+                if (biznoReq) biznoReq.style.display = isKorea ? '' : 'none';
+                if (biznoOpt) biznoOpt.style.display = isKorea ? 'none' : '';
+
+                const bizregReq = document.getElementById('c-bizreg-req');
+                const bizregOpt = document.getElementById('c-bizreg-opt');
+                if (bizregReq) bizregReq.style.display = isKorea ? '' : 'none';
+                if (bizregOpt) bizregOpt.style.display = isKorea ? 'none' : '';
+
+                const regionSelectWrap = document.getElementById('c-region-select-wrap');
+                const regionTextWrap = document.getElementById('c-region-text-wrap');
+                if (regionSelectWrap) regionSelectWrap.style.display = isKorea ? '' : 'none';
+                if (regionTextWrap) regionTextWrap.style.display = isKorea ? 'none' : '';
+            }
+
+            const ccMap = { '대한민국': '+82', '일본': '+81', '중국': '+86' };
+            const defaultCc = ccMap[rawCountry] ?? '';
+            root?.querySelectorAll('.mobile-cc').forEach(s => { s.value = defaultCc; });
         }
 
         // ── 가입 경로 ────────────────────────────────────────────
@@ -2297,11 +2446,15 @@
             if (curType === '기업') {
                 const co = v('c-company');
                 if (!co) { alert(t('validate.companyRequired')); focus('c-company'); return false; }
-                if (!v('c-bizno')) { alert(t('validate.biznoRequired')); focus('c-bizno'); return false; }
+                if (document.getElementById('c-country')?.value === '기타' && !v('c-country-other')) {
+                    alert(t('validate.countryOtherRequired')); focus('c-country-other'); return false;
+                }
+                const corpIsKorea = getCountry('c') === '대한민국';
+                if (corpIsKorea && !v('c-bizno')) { alert(t('validate.biznoRequired')); focus('c-bizno'); return false; }
                 if (!v('c-web')) { alert(t('validate.webRequired')); focus('c-web'); return false; }
                 if (!v('c-expertise')) { alert(t('validate.expertiseRequired')); focus('c-expertise'); return false; }
                 if (!fileStore.logo) { alert(t('validate.logoRequired')); focus('file-logo'); return false; }
-                if (!fileStore.bizreg) { alert(t('validate.bizregRequired')); focus('file-bizreg'); return false; }
+                if (corpIsKorea && !fileStore.bizreg) { alert(t('validate.bizregRequired')); focus('file-bizreg'); return false; }
                 if (!fileStore.brochure) { alert(t('validate.brochureRequired')); focus('file-brochure'); return false; }
                 const ps = getPersons();
                 if (!ps.length || !ps[0].name) { alert(t('validate.repNameRequired')); focus(`p0-n`); return false; }
@@ -2316,6 +2469,9 @@
                 }
             } else {
                 if (!v('i-name')) { alert(t('validate.nameRequired')); focus('i-name'); return false; }
+                if (document.getElementById('i-country')?.value === '기타' && !v('i-country-other')) {
+                    alert(t('validate.countryOtherRequired')); focus('i-country-other'); return false;
+                }
                 if (!v('i-mobile')) { alert(t('validate.mobileRequired')); focus('i-mobile'); return false; }
                 if (!v('i-email')) { alert(t('validate.emailRequired')); focus('i-email'); return false; }
                 if (!fileStore.resume) { alert(t('validate.resumeRequired')); focus('file-resume'); return false; }
@@ -2469,14 +2625,16 @@
                 if (curType === '기업') {
                     const persons = attachPersonCardFiles(getPersons().filter(p => p.name), uploadedFiles);
                     const extraPeople = Math.max(0, persons.length - 2);
+                    const corpCountry = getCountry('c');
                     payload = {
                         type: '기업',
+                        country: corpCountry,
                         category: v('c-category'),
                         company: v('c-company'),
                         biz_no: v('c-bizno'),
                         expertise: v('c-expertise'),
                         address: v('c-address'),
-                        region: v('c-region'),
+                        region: corpCountry === '대한민국' ? v('c-region') : v('c-region-text'),
                         website: v('c-web'),
 
                         email: persons[0]?.email || '',
@@ -2491,9 +2649,10 @@
                 } else {
                     payload = {
                         type: '개인',
+                        country: getCountry('i'),
                         name: v('i-name'),
                         position: v('i-position'),
-                        mobile: v('i-mobile'),
+                        mobile: getMobileWithCc('i-mobile', 'i-mobile-cc'),
                         email: v('i-email'),
                         expertise: v('i-expertise'),
 
