@@ -768,13 +768,12 @@
             position: relative;
         }
 
+        /* 카드(.card)가 overflow: hidden이라 띄우지 않고 흐름 안에서 펼친다(띄우면 3번째 결과부터 잘림). */
         .ref-results {
             display: none;
-            position: absolute;
-            top: calc(100% + 4px);
-            left: 0;
-            right: 0;
-            z-index: 20;
+            margin-top: 6px;
+            max-height: 320px;
+            overflow-y: auto;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
