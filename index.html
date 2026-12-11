@@ -764,6 +764,80 @@
             flex-shrink: 0;
         }
 
+        .ref-search {
+            position: relative;
+        }
+
+        .ref-results {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            z-index: 20;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+        }
+
+        .ref-results.on {
+            display: block;
+        }
+
+        .ref-result {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            width: 100%;
+            padding: 11px 14px;
+            border: 0;
+            border-bottom: 1px solid var(--border);
+            background: transparent;
+            font: inherit;
+            font-size: 14px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .ref-result:last-child {
+            border-bottom: 0;
+        }
+
+        .ref-result:hover,
+        .ref-result.active {
+            background: #F1F5F9;
+        }
+
+        .ref-result small,
+        .ref-status {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .ref-status {
+            padding: 11px 14px;
+        }
+
+        .ref-picked {
+            display: none;
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .ref-picked.on {
+            display: block;
+        }
+
+        .ref-hint {
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
         .conditional-field {
             display: none;
             margin-top: 16px;
@@ -1472,7 +1546,13 @@
                     </div>
                     <div class="fg conditional-field" id="referral-name-wrap">
                         <label><span data-i18n="referral.friendName">지인 성함</span> <span class="r">*</span></label>
-                        <input class="fi" id="referral-name" placeholder="소개해주신 분의 성함을 입력해주세요" data-i18n-placeholder="referral.friendNamePh">
+                        <div class="ref-search">
+                            <input class="fi" id="referral-name" autocomplete="off" placeholder="성함을 입력하면 회원 명단에서 찾아 드립니다" data-i18n-placeholder="referral.friendNamePh"
+                                oninput="onReferralInput()" onkeydown="onReferralKey(event)" onblur="setTimeout(hideReferralResults, 150)">
+                            <div class="ref-results" id="referral-results"></div>
+                        </div>
+                        <div class="ref-picked" id="referral-picked"></div>
+                        <p class="ref-hint" data-i18n="referral.friendHint">목록에서 고르시면 소개해주신 분께 정확히 기록됩니다. 목록에 없으면 성함을 그대로 입력해주세요.</p>
                     </div>
                     <div class="fg conditional-field" id="referral-other-wrap">
                         <label><span data-i18n="referral.otherLabel">기타 경로</span> <span class="r">*</span></label>
@@ -1535,6 +1615,8 @@
         //  예: 'https://your-app.vercel.app/api/applications'
         // =========================================================
         const SUBMIT_URL = 'https://sbj-members.vercel.app/api/applications';
+        // 소개자 검색(회원 이름 → 이름·소속만). 같은 서버의 공개 API.
+        const REFERRER_SEARCH_URL = SUBMIT_URL.replace(/\/api\/applications$/, '/api/public/referrers');
         const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
         // ── 다국어(i18n) ─────────────────────────────────────────
@@ -1625,7 +1707,10 @@
                 'referral.cardTitle': '가입 경로',
                 'referral.question': '소부장기술융합포럼을 어떻게 알게 되셨나요?',
                 'referral.homepage': '홈페이지', 'referral.friend': '지인 소개', 'referral.exhibition': '전시회 참관',
-                'referral.friendName': '지인 성함', 'referral.friendNamePh': '소개해주신 분의 성함을 입력해주세요',
+                'referral.friendName': '지인 성함', 'referral.friendNamePh': '성함을 입력하면 회원 명단에서 찾아 드립니다',
+                'referral.friendHint': '목록에서 고르시면 소개해주신 분께 정확히 기록됩니다. 목록에 없으면 성함을 그대로 입력해주세요.',
+                'referral.searching': '찾는 중…', 'referral.noMatch': '회원 명단에 없는 이름입니다. 입력하신 성함 그대로 접수됩니다.',
+                'referral.picked': '✓ 회원 확인: {name} · {company}',
                 'referral.otherLabel': '기타 경로', 'referral.otherPh': '알게 된 경로를 입력해주세요',
                 'consent.title': '개인정보 수집 및 이용에 동의합니다.',
                 'consent.desc': '회원 가입 신청 검토, 승인 안내, 연회비 납부 안내, 단체방 초대 등 포럼 운영 목적에 필요한 성명, 연락처, 이메일, 소속, 첨부서류 정보를 사무국이 확인할 수 있습니다.',
@@ -1768,7 +1853,10 @@
                 'referral.cardTitle': 'How You Heard About Us',
                 'referral.question': 'How did you hear about the SoBuJang Forum?',
                 'referral.homepage': 'Website', 'referral.friend': 'Referral from an acquaintance', 'referral.exhibition': 'Exhibition visit',
-                'referral.friendName': "Referrer's name", 'referral.friendNamePh': 'Enter the name of the person who referred you',
+                'referral.friendName': "Referrer's name", 'referral.friendNamePh': 'Type a name to search our member list',
+                'referral.friendHint': "Pick from the list so we can credit the right person. If they aren't listed, just type their name.",
+                'referral.searching': 'Searching…', 'referral.noMatch': "No member found with that name. We'll record the name as you typed it.",
+                'referral.picked': '✓ Member: {name} · {company}',
                 'referral.otherLabel': 'Other (please specify)', 'referral.otherPh': 'Please describe how you heard about us',
                 'consent.title': 'I agree to the collection and use of personal information.',
                 'consent.desc': 'The secretariat may access your name, contact information, email, affiliation, and attached documents as needed for reviewing your membership application, approval notices, annual fee payment guidance, group chat invitations, and other forum operation purposes.',
@@ -1911,7 +1999,10 @@
                 'referral.cardTitle': '加入経路',
                 'referral.question': 'SOBUJANGフォーラムをどのようにお知りになりましたか？',
                 'referral.homepage': 'ホームページ', 'referral.friend': '知人紹介', 'referral.exhibition': '展示会参観',
-                'referral.friendName': '紹介者のお名前', 'referral.friendNamePh': '紹介してくださった方のお名前を入力してください',
+                'referral.friendName': '紹介者のお名前', 'referral.friendNamePh': 'お名前を入力すると会員名簿から検索します',
+                'referral.friendHint': '一覧から選ぶと紹介者が正確に記録されます。一覧にない場合はお名前をそのまま入力してください。',
+                'referral.searching': '検索中…', 'referral.noMatch': '会員名簿に該当する方がいません。入力されたお名前のまま受け付けます。',
+                'referral.picked': '✓ 会員確認: {name} · {company}',
                 'referral.otherLabel': 'その他の経路', 'referral.otherPh': 'お知りになった経路を入力してください',
                 'consent.title': '個人情報の収集および利用に同意します。',
                 'consent.desc': '会員加入申請の審査、承認案内、年会費納付案内、グループチャット招待などフォーラム運営の目的に必要な氏名、連絡先、メール、所属、添付書類の情報を事務局が確認できます。',
@@ -2054,7 +2145,10 @@
                 'referral.cardTitle': '了解渠道',
                 'referral.question': '您是如何了解到SOBUJANG论坛的？',
                 'referral.homepage': '官网', 'referral.friend': '熟人介绍', 'referral.exhibition': '参观展会',
-                'referral.friendName': '介绍人姓名', 'referral.friendNamePh': '请输入介绍人姓名',
+                'referral.friendName': '介绍人姓名', 'referral.friendNamePh': '输入姓名即可在会员名单中搜索',
+                'referral.friendHint': '从列表中选择可准确记录介绍人。如果列表中没有，请直接输入姓名。',
+                'referral.searching': '搜索中…', 'referral.noMatch': '会员名单中没有此人，将按您输入的姓名受理。',
+                'referral.picked': '✓ 已确认会员：{name} · {company}',
                 'referral.otherLabel': '其他渠道', 'referral.otherPh': '请说明您了解到的渠道',
                 'consent.title': '我同意收集和使用个人信息。',
                 'consent.desc': '秘书处可查看您的姓名、联系方式、邮箱、所属单位及上传文件等信息，用于审核入会申请、发送批准通知、年费缴纳提醒、群组邀请等论坛运营目的。',
@@ -2424,6 +2518,97 @@
             return document.querySelector('input[name="referral-source"]:checked')?.value || '';
         }
 
+        // 소개자: 회원 명단에서 고르면 referralPick에 담는다. 글을 다시 고치면 선택은 풀린다.
+        let referralPick = null;
+        let referralTimer = null;
+        let referralSeq = 0;
+        let referralActive = -1;
+
+        function hideReferralResults() {
+            document.getElementById('referral-results')?.classList.remove('on');
+            referralActive = -1;
+        }
+
+        function renderReferralPicked() {
+            const el = document.getElementById('referral-picked');
+            if (!el) return;
+            el.textContent = referralPick
+                ? t('referral.picked', { name: referralPick.name, company: referralPick.company || '-' })
+                : '';
+            el.classList.toggle('on', Boolean(referralPick));
+        }
+
+        function renderReferralResults(items, status) {
+            const box = document.getElementById('referral-results');
+            if (!box) return;
+            box.replaceChildren();
+            referralActive = -1;
+            if (status) {
+                const p = document.createElement('div');
+                p.className = 'ref-status';
+                p.textContent = status;
+                box.appendChild(p);
+            }
+            (items || []).forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'ref-result';
+                const strong = document.createElement('strong');
+                strong.textContent = item.name;
+                const small = document.createElement('small');
+                small.textContent = item.company || '';
+                btn.append(strong, small);
+                btn.addEventListener('mousedown', e => e.preventDefault());
+                btn.addEventListener('click', () => pickReferral(item));
+                box.appendChild(btn);
+            });
+            box.classList.toggle('on', Boolean(status) || (items || []).length > 0);
+        }
+
+        function pickReferral(item) {
+            referralPick = item;
+            const input = document.getElementById('referral-name');
+            if (input) input.value = item.name;
+            hideReferralResults();
+            renderReferralPicked();
+        }
+
+        function onReferralInput() {
+            referralPick = null;
+            renderReferralPicked();
+            clearTimeout(referralTimer);
+            const q = v('referral-name');
+            if (q.replace(/\s+/g, '').length < 2) { hideReferralResults(); return; }
+            referralTimer = setTimeout(async () => {
+                const seq = ++referralSeq;
+                renderReferralResults([], t('referral.searching'));
+                try {
+                    const res = await fetch(REFERRER_SEARCH_URL + '?q=' + encodeURIComponent(q));
+                    const data = await res.json();
+                    if (seq !== referralSeq) return;
+                    const items = Array.isArray(data.results) ? data.results : [];
+                    renderReferralResults(items, items.length ? '' : t('referral.noMatch'));
+                } catch {
+                    if (seq === referralSeq) hideReferralResults(); // 검색이 안 되면 그냥 글로 받는다
+                }
+            }, 250);
+        }
+
+        function onReferralKey(e) {
+            const buttons = [...document.querySelectorAll('#referral-results .ref-result')];
+            if (!buttons.length || !document.getElementById('referral-results')?.classList.contains('on')) return;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                referralActive = (referralActive + (e.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length;
+                buttons.forEach((b, i) => b.classList.toggle('active', i === referralActive));
+            } else if (e.key === 'Enter' && referralActive >= 0) {
+                e.preventDefault();
+                buttons[referralActive].click();
+            } else if (e.key === 'Escape') {
+                hideReferralResults();
+            }
+        }
+
         function updateReferralFields() {
             const source = getReferralSource();
             const nameWrap = document.getElementById('referral-name-wrap');
@@ -2434,6 +2619,9 @@
             if (source !== '지인 소개') {
                 const name = document.getElementById('referral-name');
                 if (name) name.value = '';
+                referralPick = null;
+                renderReferralPicked();
+                hideReferralResults();
             }
             if (source !== '기타') {
                 const other = document.getElementById('referral-other');
@@ -2616,8 +2804,9 @@
 
                 let payload;
                 const referralSource = getReferralSource();
+                const pick = referralSource === '지인 소개' ? referralPick : null;
                 const referralDetail = referralSource === '지인 소개'
-                    ? v('referral-name')
+                    ? (pick ? (pick.company ? `${pick.name} (${pick.company})` : pick.name) : v('referral-name'))
                     : referralSource === '기타'
                         ? v('referral-other')
                         : '';
@@ -2643,6 +2832,7 @@
                         estimated_annual_fee: 700000 + extraPeople * 100000,
                         referral_source: referralSource,
                         referral_detail: referralDetail,
+                        ...(pick ? { referral_member_id: pick.member_id, referral_name: pick.name, referral_company: pick.company } : {}),
                         privacy_consent: true,
                         files: uploadedFiles,
                     };
@@ -2663,6 +2853,7 @@
                         estimated_annual_fee: 100000,
                         referral_source: referralSource,
                         referral_detail: referralDetail,
+                        ...(pick ? { referral_member_id: pick.member_id, referral_name: pick.name, referral_company: pick.company } : {}),
                         privacy_consent: true,
                         files: uploadedFiles,
                     };
